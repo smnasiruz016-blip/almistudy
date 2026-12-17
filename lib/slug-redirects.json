@@ -10,5 +10,11 @@
     "to": "middle-east-university-jordan",
     "id": "UNI_0618",
     "reason": "Jordan's and Lebanon's Middle East University shared one slug; each now has its own, and the old URL leads to the Jordan row (owner, 17 Dec)"
+  },
+  {
+    "from": "university-of-franche-comte",
+    "to": "universite-marie-et-louis-pasteur",
+    "id": "UNI_2026",
+    "reason": "University of Franche-Comté → Université Marie et Louis Pasteur (EPE since 2025)"
   }
 ]

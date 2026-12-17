@@ -33,6 +33,7 @@ jobs:
         # every run since at least 22 Nov) is replaced by the build's own gates and the type check.
         node scripts/uniqueness-gate.mjs
         npx tsx scripts/rr451-data-gate.mts
+        npx tsx scripts/rr453-data-gate.mts
         npx tsx scripts/isr-cost-gate.mts
         npx tsx scripts/sitemap-prebuild-gate.mts
         npx tsc --noEmit
