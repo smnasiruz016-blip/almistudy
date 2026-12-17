@@ -99,9 +99,11 @@ function check(w: World): [string, string][] {
   for (const id of ["UNI_1847", "UNI_1848"]) if ((byId(id)?.categoryTags ?? []).some((t) => /research university/i.test(t))) bad.push(["E5", `${id} is a business school, never "Research university"`]);
   const tls = byId("UNI_2017");
   if (!tls || /federation/i.test(tls.name) || (tls.categoryTags ?? []).some((t) => /federation/i.test(t)) || host(tls.officialWebsite) !== "utoulouse.fr") bad.push(["E5", "the Université de Toulouse must be the university (EPE) on utoulouse.fr, not a federation"]);
+  // the renamed rows keep no trace of the old identity: not in subjects, not in the source the page cites
+  if (tls && /federation/i.test(JSON.stringify([tls.subjects, tls.source]))) bad.push(["E5", "the Université de Toulouse page still says Federation (subjects or cited source)"]);
   const umlp = byId("UNI_2026");
   const umlpR = w.redirects.find((r) => r.from === "university-of-franche-comte");
-  if (!umlp?.name.startsWith("Université Marie et Louis Pasteur") || umlpR?.to !== umlp.slug || umlpR?.id !== "UNI_2026") bad.push(["E5", "Franche-Comté must be the Université Marie et Louis Pasteur, and its old URL must lead there"]);
+  if (!umlp?.name.startsWith("Université Marie et Louis Pasteur") || umlpR?.to !== umlp.slug || umlpR?.id !== "UNI_2026" || /Franche-Comt/.test(umlp.source?.title ?? "")) bad.push(["E5", "Franche-Comté must be the Université Marie et Louis Pasteur, and its old URL must lead there"]);
   const lyon = byId("UNI_2011");
   const lyonR = w.unlisted.find((r) => r.id === "UNI_2011");
   if (!lyon || lyon.publishable !== false || lyonR?.from !== lyon.slug || lyonR?.to !== "/universities/france") bad.push(["E5", "the Université de Lyon ComUE must be unlisted and its URL sent to /universities/france"]);
@@ -129,6 +131,7 @@ const FAULTS: Record<string, [string, (w: World) => void]> = {
   "tmu-national": ["E5", (w) => { const r = w.rows.find((x) => x.id === "UNI_1112")!; r.accreditationBody = `${r.accreditationBody} Run by a national university corporation.`; }],
   "lyon-listed": ["E5", (w) => { w.rows.find((r) => r.id === "UNI_2011")!.publishable = true; }],
   "unlisted-unserved": ["E5", (w) => { w.nextConfig = w.nextConfig.replace("...unlistedRedirects.map(", "...[].map("); }],
+  "toulouse-subject": ["E5", (w) => { w.rows.find((r) => r.id === "UNI_2017")!.subjects = ["Federation - all subjects via constituent institutions"]; }],
   "toulouse-federation": ["E5", (w) => { w.rows.find((r) => r.id === "UNI_2017")!.name = "Université de Toulouse (Federation)"; }],
 };
 

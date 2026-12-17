@@ -60162,7 +60162,7 @@
     },
     "source": {
       "id": "SRC-JP-OSAKA-UNIVERSITY",
-      "title": "Osaka University (Handai / 大阪大学) — MEXT + institutional verification (Day 15)",
+      "title": "The University of Osaka (Handai / 大阪大学) — MEXT + institutional verification (Day 15)",
       "publisher": "AlmiStudy curator (cross-verified via MEXT / institutional sites)",
       "url": "https://www.mext.go.jp/en/",
       "tier": "tier_2_directory",
@@ -127674,7 +127674,9 @@
     "controlType": "public",
     "primaryLanguage": "French",
     "subjects": [
-      "Federation - all subjects via constituent institutions"
+      "Medicine & Health Sciences",
+      "Natural Sciences",
+      "Engineering & Technology"
     ],
     "categoryTags": [
       "Public",
@@ -127695,11 +127697,11 @@
     },
     "source": {
       "id": "SRC_FR_TOULOUSE_017",
-      "title": "Université de Toulouse (Federation) Official Website",
-      "publisher": "Université de Toulouse (Federation)",
-      "url": "https://www.univ-toulouse.fr/en",
+      "title": "Université de Toulouse Official Website",
+      "publisher": "Université de Toulouse",
+      "url": "https://www.utoulouse.fr/l-universite/facultes-composantes",
       "tier": "tier_1_official",
-      "description": "URL corrected from collector's fabricated value. Phone+email nulled. Verified 2026-05-16."
+      "description": "Checked 2026-12-18 on its own site (utoulouse.fr): an établissement public expérimental since 1 January 2025, formed from Université Toulouse III – Paul Sabatier; its faculties are health, sport and movement sciences, and science and engineering."
     },
     "officialWebsite": "https://www.utoulouse.fr/en",
     "recognitionByDestination": [],
@@ -128160,11 +128162,11 @@
     },
     "source": {
       "id": "SRC_FR_UFC_026",
-      "title": "University of Franche-Comté (Université de Franche-Comté / UFC) Official Website",
-      "publisher": "University of Franche-Comté (Université de Franche-Comté / UFC)",
-      "url": "https://www.univ-fcomte.fr/en",
+      "title": "Université Marie et Louis Pasteur (UMLP) Official Website",
+      "publisher": "Université Marie et Louis Pasteur",
+      "url": "https://www.umlp.fr/notre-universite/luniversite-marie-et-louis-pasteur/un-etablissement-public-experimental",
       "tier": "tier_1_official",
-      "description": "URL corrected from collector's fabricated value. Phone+email nulled. Verified 2026-05-16."
+      "description": "Checked 2026-12-18 on its own site (umlp.fr; univ-fcomte.fr redirects there): an établissement public expérimental since 2025, formed from the Université de Franche-Comté and the ComUE UBFC."
     },
     "officialWebsite": "https://www.umlp.fr/",
     "recognitionByDestination": [],
