@@ -1,4 +1,4 @@
-name: NodeJS with Webpack
+name: CI
 
 on:
   push:
@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: [22.x, 24.x]
 
     steps:
     - uses: actions/checkout@v4
@@ -29,4 +29,10 @@ jobs:
         NODE_AUTH_TOKEN: ${{ secrets.ALMI_DATA_TOKEN }}
       run: |
         npm install
-        npx webpack
+        # RR-451: the template's "npx webpack" step (this is a Next.js app; it stopped at an install prompt and failed
+        # every run since at least 22 Nov) is replaced by the build's own gates and the type check.
+        node scripts/uniqueness-gate.mjs
+        npx tsx scripts/rr451-data-gate.mts
+        npx tsx scripts/isr-cost-gate.mts
+        npx tsx scripts/sitemap-prebuild-gate.mts
+        npx tsc --noEmit

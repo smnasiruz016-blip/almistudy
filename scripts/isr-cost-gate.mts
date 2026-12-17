@@ -26,6 +26,7 @@
 
 import fs from "node:fs";
 import { isBoundedOnDemand, BOUNDED_ON_DEMAND } from "../lib/isr-policy";
+import { universitySubjectPairs } from "../lib/static-index";
 import path from "node:path";
 
 const APP = path.join(process.cwd(), "app");
@@ -53,6 +54,28 @@ for (const r of BOUNDED_ON_DEMAND) {
       `      without deciding what the pages are for.`,
     );
   }
+}
+
+// ── THE UNIVERSITY × SUBJECT ROUTE IS RETIRED, AND STAYS RETIRED (RR-451) ──
+// It grew at ~4.4 pages per university (39,114 pairs at 8,975 listed universities, 17 Dec 2026) and was walking into
+// the 50,000 ceiling one country batch at a time. Owner, 17 Dec: retire it for good. Its subjects are a section of the
+// university page, and every old subject URL is a 308 to that page, so the site grows by ONE page per university.
+// RED if the route comes back in any form: a page file under app/university/[slug]/<anything>/, an allowlist entry, a
+// proxy rule that 410s the old URLs instead of redirecting them, or a missing redirect.
+{
+  const PAIR_DIR = path.join(process.cwd(), "app", "university", "[slug]");
+  const leftovers = fs.existsSync(PAIR_DIR)
+    ? fs.readdirSync(PAIR_DIR, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `app/university/[slug]/${d.name}/`)
+    : [];
+  for (const d of leftovers) failures.push(`${d} — the per-university subject pages are retired (RR-451); no route may live under /university/[slug]/.`);
+  for (const r of BOUNDED_ON_DEMAND) if (r.file.startsWith("app/university/[slug]/")) failures.push(`lib/isr-policy.ts — ${r.file} is allowlisted, but the route is retired (RR-451).`);
+  const cfg = fs.readFileSync(path.join(process.cwd(), "next.config.ts"), "utf8");
+  for (const src of ["/university/:slug/:subject", "/university/:slug/:subject/:origin"]) {
+    if (!cfg.includes(`{ source: "${src}", destination: "/university/:slug", permanent: true }`)) failures.push(`next.config.ts — no 308 from ${src} to /university/:slug (the retired subject URLs must lead to the university page).`);
+  }
+  const proxy = fs.existsSync(path.join(process.cwd(), "proxy.ts")) ? fs.readFileSync(path.join(process.cwd(), "proxy.ts"), "utf8") : "";
+  if (/"\/university\/:slug\/:subject/.test(proxy)) failures.push("proxy.ts — still answers 410 for /university/:slug/:subject; the proxy runs before redirects, so the old URLs would never reach the university page.");
+  console.log(`  university × subject: retired (data has ${universitySubjectPairs().length.toLocaleString()} pairs, served as sections, 0 pages)`);
 }
 
 /** Every .ts/.tsx under app/, recursively. */

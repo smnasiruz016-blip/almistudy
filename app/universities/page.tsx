@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllCountries } from "@/lib/page-relations";
+import { siteCounts } from "@/lib/site-counts";
 
 const SITE_URL = "https://almistudy.almiworld.com";
 const PRINCIPLES_URL =
@@ -8,11 +9,12 @@ const PRINCIPLES_URL =
 
 export const metadata: Metadata = (() => {
   const year = new Date().getFullYear();
+  const counts = siteCounts();
   return {
     // Bare title — the root layout template appends " · AlmiStudy" once.
     title: `Accredited Universities by Country (${year})`,
     description:
-      "6,300+ accredited universities across 190+ countries, each verified against a recognized national accrediting body. Browse by country.",
+      `${counts.universitiesLabel} accredited universities across ${counts.countries} countries, each verified against a recognized national accrediting body. Browse by country.`,
     alternates: { canonical: `${SITE_URL}/universities` }
   };
 })();

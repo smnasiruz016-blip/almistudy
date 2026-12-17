@@ -1,0 +1,14 @@
+[
+  {
+    "from": "university-of-adelaide",
+    "to": "adelaide-university",
+    "id": "UNI_0213",
+    "reason": "University of Adelaide → Adelaide University (merger with UniSA, opened January 2026)"
+  },
+  {
+    "from": "middle-east-university",
+    "to": "middle-east-university-jordan",
+    "id": "UNI_0618",
+    "reason": "Jordan's and Lebanon's Middle East University shared one slug; each now has its own, and the old URL leads to the Jordan row (owner, 17 Dec)"
+  }
+]

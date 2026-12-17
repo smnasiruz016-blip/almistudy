@@ -153,8 +153,9 @@ function CanonicalSubjects({ u }: { u: University }) {
       </h2>
       <ul className="flex flex-wrap gap-2 mb-3">
         {canonical.map((s) => (
-          <li key={s}>
-            {/* Plain label: the per-subject pages were removed (410, Oct 2026). */}
+          <li key={s} id={`subject-${s}`}>
+            {/* RR-451: the per-university subject pages are retired; their old URLs 308 to this page, where each subject
+                is listed here (anchor #subject-<slug>). */}
             <span className="inline-block px-3 py-1.5 rounded-full border border-peach bg-cream text-sm text-plum">
               {SUBJECT_NAMES[s]}
             </span>

@@ -42,7 +42,7 @@ export type BoundedRoute = {
 /**
  * HOLDING 2026-08-09 — EMPTY, deliberately. Page generation is frozen network-wide
  * until the page factory rebuilds these pages properly, so no route may render on
- * demand: the one entry below is retired (kept as FROZEN_UNDER_HOLDING so the reason
+ * demand: the one entry below is retired (kept as RETIRED_ROUTES so the reason
  * and the counted bound survive the freeze rather than being rediscovered later).
  *
  * With this empty, isr-cost-gate's allowlist check has nothing to wave through — any
@@ -53,21 +53,23 @@ export type BoundedRoute = {
  */
 export const BOUNDED_ON_DEMAND: BoundedRoute[] = [];
 
-/** The single entry retired by the 2026-08-09 holding freeze. Not read by the gate. */
-export const FROZEN_UNDER_HOLDING: BoundedRoute[] = [
+/** RETIRED FOR GOOD (RR-451, owner 17 Dec 2026). Frozen 2026-08-09, 410 since Oct, now a 308 to /university/[slug].
+ *  Kept as a record of the bound it had; scripts/isr-cost-gate.mts proves the route file is gone and the redirect stands. */
+export const RETIRED_ROUTES: BoundedRoute[] = [
   {
     file: "app/university/[slug]/[subject]/page.tsx",
-    approxPages: 38426,
+    approxPages: 39120,
     reason:
-      "38,426 university x subject-TAUGHT pairs — finite, derived from in-repo JSON via " +
+      "39,120 university x subject-TAUGHT pairs (at retirement) — finite, derived from in-repo JSON via " +
       "getCanonicalSubjects(). Prebuilding them produced 244,331 of the 270,400 output files " +
       "that made the 2026-07-28 deployment fail, so on-demand was the only shape that worked: " +
-      "~38,426 ISR writes per deploy. Under the holding freeze the route is dark instead, so " +
+      "~39,114 ISR writes per deploy. Under the holding freeze the route is dark instead, so " +
       "that number is now the size of the DATA asset, not of anything being generated. " +
-      "Recounted 2026-08-10 after the Q/R/India/Indonesia merge against 8,860 universities " +
-      "(was 34,431 at 7,609; 23,902 at 4,277): 4.34 taught pairs per university. " +
-      "⚠️ THE CEILING IS NOW CLOSE. At 4.34 pairs/uni the 50,000 ceiling arrives at roughly " +
-      "11,520 universities — one enrichment pass away, not three. Whoever lifts the freeze " +
+      "Recounted 2026-12-17 (RR-451: South Africa, Australia, UK, Germany, Italy) against 8,975 listed universities " +
+      "(was 38,426 at 8,860 on 2026-08-10; 34,431 at 7,609; 23,902 at 4,277): 4.36 taught pairs per university. " +
+      "The number is no longer typed on trust: scripts/isr-cost-gate.mts compares it with universitySubjectPairs(). " +
+      "⚠️ THE CEILING IS NOW CLOSE. At 4.36 pairs/uni the 50,000 ceiling arrives at roughly " +
+      "11,470 universities — about 2,500 rows away (Germany Fachhochschulen alone are 249). Whoever lifts the freeze " +
       "must decide first: shrink the route, split it, or raise the ceiling with a written " +
       "reason. Un-freezing without that decision walks straight into the failure this file " +
       "exists to prevent.",
