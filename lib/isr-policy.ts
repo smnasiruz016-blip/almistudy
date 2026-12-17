@@ -42,7 +42,7 @@ export type BoundedRoute = {
 /**
  * HOLDING 2026-08-09 — EMPTY, deliberately. Page generation is frozen network-wide
  * until the page factory rebuilds these pages properly, so no route may render on
- * demand: the one entry below is retired (kept as FROZEN_UNDER_HOLDING so the reason
+ * demand: the one entry below is retired (kept as RETIRED_ROUTES so the reason
  * and the counted bound survive the freeze rather than being rediscovered later).
  *
  * With this empty, isr-cost-gate's allowlist check has nothing to wave through — any
@@ -53,13 +53,14 @@ export type BoundedRoute = {
  */
 export const BOUNDED_ON_DEMAND: BoundedRoute[] = [];
 
-/** The single entry retired by the 2026-08-09 holding freeze. Not read by the gate. */
-export const FROZEN_UNDER_HOLDING: BoundedRoute[] = [
+/** RETIRED FOR GOOD (RR-451, owner 17 Dec 2026). Frozen 2026-08-09, 410 since Oct, now a 308 to /university/[slug].
+ *  Kept as a record of the bound it had; scripts/isr-cost-gate.mts proves the route file is gone and the redirect stands. */
+export const RETIRED_ROUTES: BoundedRoute[] = [
   {
     file: "app/university/[slug]/[subject]/page.tsx",
-    approxPages: 39114,
+    approxPages: 39120,
     reason:
-      "39,114 university x subject-TAUGHT pairs — finite, derived from in-repo JSON via " +
+      "39,120 university x subject-TAUGHT pairs (at retirement) — finite, derived from in-repo JSON via " +
       "getCanonicalSubjects(). Prebuilding them produced 244,331 of the 270,400 output files " +
       "that made the 2026-07-28 deployment fail, so on-demand was the only shape that worked: " +
       "~39,114 ISR writes per deploy. Under the holding freeze the route is dark instead, so " +

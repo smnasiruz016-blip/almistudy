@@ -25,7 +25,7 @@
 //     returns [] → DEFECT 2
 
 import fs from "node:fs";
-import { isBoundedOnDemand, BOUNDED_ON_DEMAND, FROZEN_UNDER_HOLDING } from "../lib/isr-policy";
+import { isBoundedOnDemand, BOUNDED_ON_DEMAND } from "../lib/isr-policy";
 import { universitySubjectPairs } from "../lib/static-index";
 import path from "node:path";
 
@@ -56,30 +56,26 @@ for (const r of BOUNDED_ON_DEMAND) {
   }
 }
 
-// ── THE DECLARED BOUND MUST BE THE REAL NUMBER (RR-451) ─────────────────────
-// approxPages was a number someone typed, and it went stale twice (HANDOFF_2026-08-09: two commits asserted on a value
-// that no longer existed, and this gate could not see it because it only compared the typed number to the ceiling).
-// Now the university × subject route's declared bound is checked against the data itself — universitySubjectPairs(),
-// the exact set the sitemap would advertise — whether the route is live (BOUNDED_ON_DEMAND) or frozen
-// (FROZEN_UNDER_HOLDING). A data merge that moves the count turns this RED until isr-policy.ts states the new number,
-// and the real count may never pass the ceiling, frozen or not.
+// ── THE UNIVERSITY × SUBJECT ROUTE IS RETIRED, AND STAYS RETIRED (RR-451) ──
+// It grew at ~4.4 pages per university (39,114 pairs at 8,975 listed universities, 17 Dec 2026) and was walking into
+// the 50,000 ceiling one country batch at a time. Owner, 17 Dec: retire it for good. Its subjects are a section of the
+// university page, and every old subject URL is a 308 to that page, so the site grows by ONE page per university.
+// RED if the route comes back in any form: a page file under app/university/[slug]/<anything>/, an allowlist entry, a
+// proxy rule that 410s the old URLs instead of redirecting them, or a missing redirect.
 {
-  const PAIR_ROUTE = "app/university/[slug]/[subject]/page.tsx";
-  const real = universitySubjectPairs().length;
-  const declared = [...BOUNDED_ON_DEMAND, ...FROZEN_UNDER_HOLDING].filter((r) => r.file === PAIR_ROUTE);
-  if (declared.length !== 1) failures.push(`lib/isr-policy.ts — ${PAIR_ROUTE} must be declared exactly once (live or frozen); found ${declared.length}.`);
-  for (const r of declared) {
-    if (r.approxPages !== real) {
-      failures.push(
-        `lib/isr-policy.ts — ${PAIR_ROUTE} declares ${r.approxPages.toLocaleString()} pages; the data has ${real.toLocaleString()}\n` +
-        `      (universitySubjectPairs()). State the real number.`,
-      );
-    }
+  const PAIR_DIR = path.join(process.cwd(), "app", "university", "[slug]");
+  const leftovers = fs.existsSync(PAIR_DIR)
+    ? fs.readdirSync(PAIR_DIR, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `app/university/[slug]/${d.name}/`)
+    : [];
+  for (const d of leftovers) failures.push(`${d} — the per-university subject pages are retired (RR-451); no route may live under /university/[slug]/.`);
+  for (const r of BOUNDED_ON_DEMAND) if (r.file.startsWith("app/university/[slug]/")) failures.push(`lib/isr-policy.ts — ${r.file} is allowlisted, but the route is retired (RR-451).`);
+  const cfg = fs.readFileSync(path.join(process.cwd(), "next.config.ts"), "utf8");
+  for (const src of ["/university/:slug/:subject", "/university/:slug/:subject/:origin"]) {
+    if (!cfg.includes(`{ source: "${src}", destination: "/university/:slug", permanent: true }`)) failures.push(`next.config.ts — no 308 from ${src} to /university/:slug (the retired subject URLs must lead to the university page).`);
   }
-  if (real > MAX_BOUNDED_PAGES) {
-    failures.push(`${PAIR_ROUTE}: ${real.toLocaleString()} university × subject pairs is above the ${MAX_BOUNDED_PAGES.toLocaleString()} ceiling. Decide first: shrink the route, split it, or raise the ceiling with a written reason.`);
-  }
-  console.log(`  university × subject pairs (real, universitySubjectPairs()): ${real.toLocaleString()} of ${MAX_BOUNDED_PAGES.toLocaleString()}`);
+  const proxy = fs.existsSync(path.join(process.cwd(), "proxy.ts")) ? fs.readFileSync(path.join(process.cwd(), "proxy.ts"), "utf8") : "";
+  if (/"\/university\/:slug\/:subject/.test(proxy)) failures.push("proxy.ts — still answers 410 for /university/:slug/:subject; the proxy runs before redirects, so the old URLs would never reach the university page.");
+  console.log(`  university × subject: retired (data has ${universitySubjectPairs().length.toLocaleString()} pairs, served as sections, 0 pages)`);
 }
 
 /** Every .ts/.tsx under app/, recursively. */

@@ -7,8 +7,8 @@ import { REGION_PAGE_SLUGS } from "./lib/region-slugs";
 //   /study/...              (country x subject, from-{origin} guides, old uni triples)
 //   /subjects/{subject}
 //   /regions/{region}
-//   /university/{slug}/{subject} and /university/{slug}/{subject}/{origin}
 // NOT matched: /university/{slug} (kept), /universities, /universities/{country},
+// /university/{slug}/{subject}(/{origin}) (RR-451: retired for good, now a 308 to the university page, next.config.ts),
 // the home page, sitemaps, robots and assets.
 //
 // RR-408 A3/A8: the region pages of the home page's "Browse by region" (lib/region-slugs.ts, ten at most, prebuilt
@@ -33,7 +33,5 @@ export const config = {
     "/study/:path+",
     "/subjects/:path+",
     "/regions/:path+",
-    "/university/:slug/:subject",
-    "/university/:slug/:subject/:origin",
   ],
 };

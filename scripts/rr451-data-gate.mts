@@ -38,17 +38,12 @@ function check(w: World): [string, string][] {
   const bad: [string, string][] = [];
   const count = (k: (r: Row) => string) => { const m = new Map<string, number>(); for (const r of w.rows) m.set(k(r), (m.get(k(r)) ?? 0) + 1); return [...m].filter(([, n]) => n > 1).map(([x]) => x); };
   for (const x of count((r) => r.id)) bad.push(["D1", `duplicate id ${x}`]);
-  // PRE-EXISTING on main before RR-451, reported to the owner, not changed here ("never change other existing rows"):
-  // Jordan's UNI_0618 and Lebanon's UNI_1229 are both "middle-east-university", so one URL serves only one of them. The
-  // exception is exact: it must still be that clash and nothing else, or the gate goes RED (an exemption must defend itself).
-  const KNOWN_SLUG_CLASH: Record<string, string[]> = { "middle-east-university": ["UNI_0618", "UNI_1229"] };
-  for (const x of count((r) => r.slug)) {
-    const ids = w.rows.filter((r) => r.slug === x).map((r) => r.id).sort().join(",");
-    if (KNOWN_SLUG_CLASH[x]?.join(",") !== ids) bad.push(["D1", `duplicate slug ${x} (${ids})`]);
-  }
-  for (const [x, ids] of Object.entries(KNOWN_SLUG_CLASH)) {
-    if (w.rows.filter((r) => r.slug === x).map((r) => r.id).sort().join(",") !== ids.join(",")) bad.push(["D1", `the known clash ${x} changed: update the exception`]);
-  }
+  for (const x of count((r) => r.slug)) bad.push(["D1", `duplicate slug ${x} (${w.rows.filter((r) => r.slug === x).map((r) => r.id).join(",")})`]);
+  // Owner, 17 Dec: the clash is fixed, not exempted. Jordan UNI_0618 and Lebanon UNI_1229 each have their own slug, and
+  // the old shared URL leads to the Jordan row.
+  const jo = w.rows.find((r) => r.id === "UNI_0618"), lb = w.rows.find((r) => r.id === "UNI_1229");
+  const meu = w.redirects.find((r) => r.from === "middle-east-university");
+  if (!jo || !lb || jo.slug === lb.slug || meu?.to !== jo.slug || meu?.id !== "UNI_0618") bad.push(["D1", "Middle East University: Jordan and Lebanon must have distinct slugs, and the old URL must lead to the Jordan row"]);
   const listed = w.rows.filter((r) => r.publishable !== false && !w.merged.has(r.id));
   const countL = (k: (r: Row) => string) => { const m = new Map<string, number>(); for (const r of listed) m.set(k(r), (m.get(k(r)) ?? 0) + 1); return [...m].filter(([, n]) => n > 1).map(([x]) => x); };
   for (const x of countL((r) => `${r.country.slug}|${r.city ?? ""}|${r.name}`)) bad.push(["D1", `duplicate name in one country and city: ${x}`]);
@@ -88,7 +83,9 @@ const FAULTS: Record<string, [string, (w: World) => void]> = {
   "banned-word": ["D3", (w) => { const r = w.rows.filter(isNew)[20]; r.studentNotes = `${r.studentNotes} Discover your dream campus.`; }],
   "adelaide-404": ["D4", (w) => { w.rows.find((r) => r.id === "UNI_0213")!.slug = "the-university-of-adelaide-new"; }],
   "adelaide-twice": ["D4", (w) => { const r = w.rows.find((x) => x.id === "UNI_0213")!; w.rows.push({ ...r, id: "UNI_9998", slug: "adelaide-university-2" }); }],
-  "redirect-unserved": ["D4", (w) => { w.nextConfig = w.nextConfig.replace("...slugRedirects.map(", "...[].map("); }],
+  "meu-clash": ["D1", (w) => { w.rows.find((r) => r.id === "UNI_1229")!.slug = w.rows.find((r) => r.id === "UNI_0618")!.slug; }],
+  "meu-to-lebanon": ["D1", (w) => { const m = w.redirects.find((r) => r.from === "middle-east-university")!; m.to = "middle-east-university-lebanon"; m.id = "UNI_1229"; }],
+  "redirect-unserved":["D4", (w) => { w.nextConfig = w.nextConfig.replace("...slugRedirects.map(", "...[].map("); }],
 };
 
 const red = process.argv.find((a) => a.startsWith("--red="))?.slice(6);

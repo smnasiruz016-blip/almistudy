@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
         destination: `/university/${m.to}`,
         permanent: true,
       })),
+      // RR-451 (owner, 17 Dec): the per-university subject pages are retired for good (dark since August, 410 since
+      // October). Their subjects are a section of the university page, so an old subject URL leads there. One rule,
+      // no pages: the site grows by one page per university, not ~4.4.
+      { source: "/university/:slug/:subject/:origin", destination: "/university/:slug", permanent: true },
+      { source: "/university/:slug/:subject", destination: "/university/:slug", permanent: true },
       // RR-451: a university whose slug changed with its name (a rename, e.g. University of Adelaide → Adelaide
       // University after its merger with UniSA) keeps its old URL: lib/slug-redirects.json, the same row under a new slug.
       ...slugRedirects.map((r) => ({
