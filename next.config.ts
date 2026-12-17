@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import merges from "./lib/university-merges.json";
+import slugRedirects from "./lib/slug-redirects.json";
 
 // COST FIX (Oct 2026): the 301 /study/:country/:subject/:uni →
 // /university/:uni/:subject was removed. Both ends are now gone pages (owner
@@ -9,11 +10,20 @@ const nextConfig: NextConfig = {
   // RR-408 A5: the same university listed twice. Each merged slug goes, permanently (Next's permanent = 308), to the
   // page that was kept (lib/university-merges.json); the merged slug left the pages and the sitemap (lib/page-relations.ts).
   async redirects() {
-    return merges.merges.map((m) => ({
-      source: `/university/${m.from}`,
-      destination: `/university/${m.to}`,
-      permanent: true,
-    }));
+    return [
+      ...merges.merges.map((m) => ({
+        source: `/university/${m.from}`,
+        destination: `/university/${m.to}`,
+        permanent: true,
+      })),
+      // RR-451: a university whose slug changed with its name (a rename, e.g. University of Adelaide → Adelaide
+      // University after its merger with UniSA) keeps its old URL: lib/slug-redirects.json, the same row under a new slug.
+      ...slugRedirects.map((r) => ({
+        source: `/university/${r.from}`,
+        destination: `/university/${r.to}`,
+        permanent: true,
+      })),
+    ];
   },
   // RR-408 A8: the WebSite SearchAction lands on "/?q=…" (the home-page search runs it in the browser). That address
   // is a search view, not a page: never indexed. The home page itself stays indexable, with its canonical.
