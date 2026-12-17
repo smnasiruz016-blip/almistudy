@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import merges from "./lib/university-merges.json";
 import slugRedirects from "./lib/slug-redirects.json";
+import unlistedRedirects from "./lib/unlisted-redirects.json";
 
 // COST FIX (Oct 2026): the 301 /study/:country/:subject/:uni →
 // /university/:uni/:subject was removed. Both ends are now gone pages (owner
@@ -26,6 +27,14 @@ const nextConfig: NextConfig = {
       ...slugRedirects.map((r) => ({
         source: `/university/${r.from}`,
         destination: `/university/${r.to}`,
+        permanent: true,
+      })),
+      // RR-453: a row taken off the site because it is not a degree-awarding university (e.g. the Université de Lyon
+      // ComUE) keeps its old URL alive: lib/unlisted-redirects.json sends it to its country page. The row stays in the
+      // data with publishable:false (deactivate, never delete).
+      ...unlistedRedirects.map((r) => ({
+        source: `/university/${r.from}`,
+        destination: r.to,
         permanent: true,
       })),
     ];
