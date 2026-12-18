@@ -4,14 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/uniqueness-gate.mjs && tsx scripts/rr451-data-gate.mts && tsx scripts/rr453-data-gate.mts && tsx scripts/isr-cost-gate.mts && tsx scripts/sitemap-prebuild-gate.mts && next build",
+    "build": "node scripts/uniqueness-gate.mjs && tsx scripts/rr451-data-gate.mts && tsx scripts/rr453-data-gate.mts && tsx scripts/rr457-data-gate.mts && tsx scripts/isr-cost-gate.mts && tsx scripts/sitemap-prebuild-gate.mts && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "validate:data": "node scripts/validate-universities.mjs",
     "gate:isr": "tsx scripts/isr-cost-gate.mts",
     "gate:sitemap": "tsx scripts/sitemap-prebuild-gate.mts",
-    "gate:rr451": "tsx scripts/rr451-data-gate.mts"
+    "gate:rr451": "tsx scripts/rr451-data-gate.mts",
+    "gate:rr457": "tsx scripts/rr457-data-gate.mts"
   },
   "dependencies": {
     "@smnasiruz016-blip/almi-data": "^0.4.0",
