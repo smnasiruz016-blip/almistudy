@@ -34,6 +34,7 @@ jobs:
         node scripts/uniqueness-gate.mjs
         npx tsx scripts/rr451-data-gate.mts
         npx tsx scripts/rr453-data-gate.mts
+        npx tsx scripts/rr457-data-gate.mts
         npx tsx scripts/isr-cost-gate.mts
         npx tsx scripts/sitemap-prebuild-gate.mts
         npx tsc --noEmit
