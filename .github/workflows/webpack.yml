@@ -35,6 +35,7 @@ jobs:
         npx tsx scripts/rr451-data-gate.mts
         npx tsx scripts/rr453-data-gate.mts
         npx tsx scripts/rr457-data-gate.mts
+        npx tsx scripts/rr468-data-gate.mts
         npx tsx scripts/isr-cost-gate.mts
         npx tsx scripts/sitemap-prebuild-gate.mts
         npx tsx scripts/rr493-visibility-gate.mts
