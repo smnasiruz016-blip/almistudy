@@ -130,7 +130,7 @@ export default function Home() {
     },
     {
       title: "Built to be trusted",
-      body: "Because we're not selling you a specific school — we're showing you all of them.",
+      body: "Because we're not selling you a specific school — every school we list is shown the same way, with no paid placements.", // RR-495: said "we're showing you all of them"
     },
   ];
 
@@ -427,7 +427,7 @@ export default function Home() {
       <section className="px-6 py-16">
         <div className="mx-auto w-full max-w-3xl text-center">
           <h2 className="text-balance text-3xl font-semibold text-plum">
-            Your university is in here. Stop guessing — go find it.
+            {totalLabel} universities, checked. Stop guessing — see if yours is here.
           </h2>
           <div className="mt-7 flex justify-center">
             <Link href={CTA_HREF} className={CTA_CLASS}>
