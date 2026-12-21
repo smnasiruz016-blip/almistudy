@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/uniqueness-gate.mjs && tsx scripts/rr451-data-gate.mts && tsx scripts/rr453-data-gate.mts && tsx scripts/rr457-data-gate.mts && tsx scripts/rr468-data-gate.mts && tsx scripts/isr-cost-gate.mts && tsx scripts/sitemap-prebuild-gate.mts && tsx scripts/rr493-visibility-gate.mts && next build",
+    "build": "node scripts/uniqueness-gate.mjs && node scripts/rr495-claims-gate.mjs && node scripts/rr495-claims-gate.mjs --red && tsx scripts/rr451-data-gate.mts && tsx scripts/rr453-data-gate.mts && tsx scripts/rr457-data-gate.mts && tsx scripts/rr468-data-gate.mts && tsx scripts/isr-cost-gate.mts && tsx scripts/sitemap-prebuild-gate.mts && tsx scripts/rr493-visibility-gate.mts && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -14,6 +14,7 @@
     "gate:rr451": "tsx scripts/rr451-data-gate.mts",
     "gate:rr457": "tsx scripts/rr457-data-gate.mts",
     "gate:rr468": "tsx scripts/rr468-data-gate.mts",
+    "gate:rr495": "node scripts/rr495-claims-gate.mjs && node scripts/rr495-claims-gate.mjs --red",
     "gate:rr493": "tsx scripts/rr493-visibility-gate.mts"
   },
   "dependencies": {

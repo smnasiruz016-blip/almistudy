@@ -2716,7 +2716,7 @@
       "tier": "tier_2_directory",
       "description": "Entry built 2026-05-14. MAJOR PAKISTAN EXPANSION after Nasir flagged collector batch (HEC_Recognized_Universities_Pakistan.xlsx) had only 20 entries (woefully undercounting Pakistan's ~250+ HEIs) and requested update to 100+. Collector batch ALSO had severe quality issues: (1) Queen's row leak (6th Day 14 occurrence — DROPPED); (2) 15 of 20 websites were FAKE GOOGLE-SEARCH URLs (https://www.google.com/search?q=... pattern instead of real institutional URLs) — a NEW collector failure mode beyond Philippines slug-based fabrication and Myanmar placeholder phones; all 15 replaced with curator-verified .edu.pk domains; (3) 15 of 20 phones null. Curator response: kept 5 collector entries with verified data (NUST, LUMS, QAU, UET Lahore, AKU) and ran CURATOR-RESEARCH EXPANSION adding 65 more institutions covering: 9 Islamabad federal universities + 22 Punjab + 12 Sindh + 8 Khyber Pakhtunkhwa + 5 Balochistan + 3 AJK + 1 Gilgit-Baltistan. PAKISTAN HE STRUCTURE: Federal regulator HEC (since 2002) + 4 provincial HE departments + professional councils (PEC engineering, PMDC medical, PBC law, NBEAC business, NCEAC computing, NACTE teaching). 4 provinces (Punjab, Sindh, KP, Balochistan) + Islamabad Capital Territory + Azad Jammu Kashmir (AJK) + Gilgit-Baltistan administrative units. ~250M population, Urdu national language with English heavily used in HE, multi-ethnic federation (Punjabi, Sindhi, Pashto, Baloch, Saraiki, Urdu, plus regional languages). Independence 14 August 1947. CURATOR-RESEARCH EXPANSION entries (verificationStatus=\"curator_research_expansion\") have web-verified institutional domains but phones nulled per doctrine #4 (empty>misleading) — CC enrichment can add phones/emails after verification."
     },
-    "officialWebsite": "https://www.gcu.edu.pk",
+    "officialWebsite": "https://gcu.edu.pk",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -9354,8 +9354,8 @@
     "city": "Kinshasa",
     "region": "Africa",
     "controlType": "public",
-    "officialWebsite": "https://ista.ac.cd",
-    "admissionsUrl": "https://ista.ac.cd",
+    "officialWebsite": "https://www.ista.ac.cd",
+    "admissionsUrl": "https://www.ista.ac.cd",
     "primaryLanguage": "French",
     "subjects": [
       "Engineering & Technology",
@@ -19564,7 +19564,7 @@
       "tier": "tier_1_government_registry",
       "description": "Entry built 2026-05-13 from collector batch (Malawi_Accredited_Universities_Data.csv). BEST-QUALITY collector batch since Ghana (PR #45). Collector got: specific working registry URL on nche.ac.mw (accredited-institutions-and-programmes article — tier-1 government registry per Day 11 doctrine #29 pattern), all cities correct (Blantyre/Thyolo/Mzuzu/Lilongwe), all role-specific admissions emails on .ac.mw domains, control types correct, NCHE named correctly. Eighth batch in a row with no GQ padding. Phones (+265 NN-format) retained: format-correct against Malawi numbering plan (standard +265 1 XXX XXX for Blantyre/Lilongwe; +265 111 XXX XXX for MUST in Thyolo regional code); no consistent fabrication shape across the batch. Trust departure documented per doctrine #32 — CC may web-fetch institutional contact pages to verify and null any specific mismatches. NCHE cross-verified all 5 entries as currently-authorised public universities (NCHE press release 26 March 2025). UNIMA (University of Malawi, 1964 founding) notably absent from this batch — likely already in flagged. CC verification round 2026-05-14: web-fetched must.ac.mw; collector value +265 111 478 000 CORRECTED to institutional value +265 111 678 000 (homepage) — middle-digit transcription typo (478 ↔ 678) in collector source. Trailing 000 is genuine (PBX hunt-group base, common for Thyolo +265 111 regional block)."
     },
-    "officialWebsite": "https://www.must.ac.mw",
+    "officialWebsite": "https://must.ac.mw",
     "mainPhone": "+265 111 678 000",
     "admissionsEmail": "registrar@must.ac.mw",
     "admissionsUrl": null,
@@ -23957,7 +23957,7 @@
       "tier": "tier_2_directory",
       "description": "Entry built 2026-05-13 from collector batch (Tanzania_Approved_Universities_Data.xlsx). PHONE FABRICATION — doctrine #34c recurrence: all 10 entries had mainPhone = \"+255\" (just the Tanzania country code, no number) — same shape as Somalia batch (\"252\" x12). All nulled. Collector correct on everything else: TCU as regulator (correctly named under Universities Act 2005, predecessor HEAC mentioned per doctrine #28), registry URL tcu.go.tz (TCU homepage, tier_2_directory), all cities correct (Dar es Salaam x3, Morogoro x2, Dodoma, Mbeya, Arusha x2, Mwanza), control types correct (8 public + 2 private), .ac.tz TLDs all correct. Role-specific admissions emails (vc@<domain> = Vice-Chancellor office). 17th batch in a row no GQ padding. ZHEC (Zanzibar Higher Education Council) mentioned in accreditation body but no Zanzibar institutions in this batch (SUZA missing — enrichment backlog). CC verification round 2026-05-14: not web-fetched at PR time. Phone REMAINS NULL."
     },
-    "officialWebsite": "https://www.mu.ac.tz",
+    "officialWebsite": "https://mu.ac.tz",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": "vc@mu.ac.tz",
@@ -40983,7 +40983,7 @@
       "tier": "tier_2_directory",
       "description": "Entry built 2026-05-14. MAJOR PAKISTAN EXPANSION after Nasir flagged collector batch (HEC_Recognized_Universities_Pakistan.xlsx) had only 20 entries (woefully undercounting Pakistan's ~250+ HEIs) and requested update to 100+. Collector batch ALSO had severe quality issues: (1) Queen's row leak (6th Day 14 occurrence — DROPPED); (2) 15 of 20 websites were FAKE GOOGLE-SEARCH URLs (https://www.google.com/search?q=... pattern instead of real institutional URLs) — a NEW collector failure mode beyond Philippines slug-based fabrication and Myanmar placeholder phones; all 15 replaced with curator-verified .edu.pk domains; (3) 15 of 20 phones null. Curator response: kept 5 collector entries with verified data (NUST, LUMS, QAU, UET Lahore, AKU) and ran CURATOR-RESEARCH EXPANSION adding 65 more institutions covering: 9 Islamabad federal universities + 22 Punjab + 12 Sindh + 8 Khyber Pakhtunkhwa + 5 Balochistan + 3 AJK + 1 Gilgit-Baltistan. PAKISTAN HE STRUCTURE: Federal regulator HEC (since 2002) + 4 provincial HE departments + professional councils (PEC engineering, PMDC medical, PBC law, NBEAC business, NCEAC computing, NACTE teaching). 4 provinces (Punjab, Sindh, KP, Balochistan) + Islamabad Capital Territory + Azad Jammu Kashmir (AJK) + Gilgit-Baltistan administrative units. ~250M population, Urdu national language with English heavily used in HE, multi-ethnic federation (Punjabi, Sindhi, Pashto, Baloch, Saraiki, Urdu, plus regional languages). Independence 14 August 1947. CURATOR-RESEARCH EXPANSION entries (verificationStatus=\"curator_research_expansion\") have web-verified institutional domains but phones nulled per doctrine #4 (empty>misleading) — CC enrichment can add phones/emails after verification."
     },
-    "officialWebsite": "https://www.gcuf.edu.pk",
+    "officialWebsite": "https://gcuf.edu.pk",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -49226,7 +49226,7 @@
       "tier": "tier_2_directory",
       "description": "Entry built 2026-05-15. INDONESIA MASSIVE EXPANSION Turn 1 of multi-turn build per Nasir's \"deep check every country\" directive. Collector batch had only 5 entries for the world's 4th most populous country (~280M people, largest Muslim-majority nation, ~4,500+ HEIs across universitas/institut/sekolah tinggi/akademi/politeknik categories). Queen's row leak DROPPED. 5 collector entries kept with verified data (UI Depok, UGM Yogyakarta, UNAIR Surabaya, Telkom University Bandung, UNPAD Bandung). 85 curator-research expansion this turn covering: Big Five remaining (ITB, IPB, ITS), regional state universities across major islands (Sumatra, Java, Kalimantan, Sulawesi, Papua, Maluku, Nusa Tenggara), former-IKIP education universities, UIN State Islamic Universities (the 17-institution network spanning Indonesia's Muslim-majority demographics), major private universities (BINUS, Trisakti, Tarumanagara, UPH, etc.), Christian/Catholic universities (Sanata Dharma, Atma Jaya, Petra, Maranatha), and specialised arts institutes (ISI Yogyakarta, ISI Denpasar). GEOGRAPHIC COVERAGE: 25+ Indonesian cities across all major islands. HISTORICAL CONTEXT: Modern Indonesian HE dates to Dutch East Indies colonial period — Technische Hoogeschool te Bandoeng (1920, now ITB), Geneeskundige Hoogeschool te Batavia (1927, now UI Faculty of Medicine), and Nederlandsch-Indische Artsenschool (1851, eventually UI). Post-1945 independence saw expansion through state university system in each province plus parallel Islamic system (IAIN → UIN expansion). Indonesia's 1998 Reformasi (end of Suharto era) brought democratisation of HE governance. Indonesian Independence 17 August 1945. Bahasa Indonesia national language. 6 official religions (Islam ~87%, Protestant Christianity ~7%, Catholic ~3%, Hindu ~1.7%, Buddhist ~0.7%, Confucian ~0.05%). Pancasila state ideology. World's largest archipelago (17,508+ islands). CURATOR-RESEARCH entries have web-verified .ac.id institutional TLDs; phones nulled per doctrine #4."
     },
-    "officialWebsite": "https://www.uinsu.ac.id",
+    "officialWebsite": "https://uinsu.ac.id",
     "admissionsUrl": null,
     "contactUrl": null,
     "deadlinesUrl": null,
@@ -50551,7 +50551,7 @@
       "tier": "tier_2_directory",
       "description": "Entry built 2026-05-15. INDONESIA MASSIVE EXPANSION Turn 1 of multi-turn build per Nasir's \"deep check every country\" directive. Collector batch had only 5 entries for the world's 4th most populous country (~280M people, largest Muslim-majority nation, ~4,500+ HEIs across universitas/institut/sekolah tinggi/akademi/politeknik categories). Queen's row leak DROPPED. 5 collector entries kept with verified data (UI Depok, UGM Yogyakarta, UNAIR Surabaya, Telkom University Bandung, UNPAD Bandung). 85 curator-research expansion this turn covering: Big Five remaining (ITB, IPB, ITS), regional state universities across major islands (Sumatra, Java, Kalimantan, Sulawesi, Papua, Maluku, Nusa Tenggara), former-IKIP education universities, UIN State Islamic Universities (the 17-institution network spanning Indonesia's Muslim-majority demographics), major private universities (BINUS, Trisakti, Tarumanagara, UPH, etc.), Christian/Catholic universities (Sanata Dharma, Atma Jaya, Petra, Maranatha), and specialised arts institutes (ISI Yogyakarta, ISI Denpasar). GEOGRAPHIC COVERAGE: 25+ Indonesian cities across all major islands. HISTORICAL CONTEXT: Modern Indonesian HE dates to Dutch East Indies colonial period — Technische Hoogeschool te Bandoeng (1920, now ITB), Geneeskundige Hoogeschool te Batavia (1927, now UI Faculty of Medicine), and Nederlandsch-Indische Artsenschool (1851, eventually UI). Post-1945 independence saw expansion through state university system in each province plus parallel Islamic system (IAIN → UIN expansion). Indonesia's 1998 Reformasi (end of Suharto era) brought democratisation of HE governance. Indonesian Independence 17 August 1945. Bahasa Indonesia national language. 6 official religions (Islam ~87%, Protestant Christianity ~7%, Catholic ~3%, Hindu ~1.7%, Buddhist ~0.7%, Confucian ~0.05%). Pancasila state ideology. World's largest archipelago (17,508+ islands). CURATOR-RESEARCH entries have web-verified .ac.id institutional TLDs; phones nulled per doctrine #4."
     },
-    "officialWebsite": "https://www.unsoed.ac.id",
+    "officialWebsite": "https://unsoed.ac.id",
     "admissionsUrl": null,
     "contactUrl": null,
     "deadlinesUrl": null,
@@ -51665,7 +51665,7 @@
       "tier": "tier_2_directory",
       "description": "Entry built 2026-05-15. INDONESIA MASSIVE EXPANSION Turn 1 of multi-turn build per Nasir's \"deep check every country\" directive. Collector batch had only 5 entries for the world's 4th most populous country (~280M people, largest Muslim-majority nation, ~4,500+ HEIs across universitas/institut/sekolah tinggi/akademi/politeknik categories). Queen's row leak DROPPED. 5 collector entries kept with verified data (UI Depok, UGM Yogyakarta, UNAIR Surabaya, Telkom University Bandung, UNPAD Bandung). 85 curator-research expansion this turn covering: Big Five remaining (ITB, IPB, ITS), regional state universities across major islands (Sumatra, Java, Kalimantan, Sulawesi, Papua, Maluku, Nusa Tenggara), former-IKIP education universities, UIN State Islamic Universities (the 17-institution network spanning Indonesia's Muslim-majority demographics), major private universities (BINUS, Trisakti, Tarumanagara, UPH, etc.), Christian/Catholic universities (Sanata Dharma, Atma Jaya, Petra, Maranatha), and specialised arts institutes (ISI Yogyakarta, ISI Denpasar). GEOGRAPHIC COVERAGE: 25+ Indonesian cities across all major islands. HISTORICAL CONTEXT: Modern Indonesian HE dates to Dutch East Indies colonial period — Technische Hoogeschool te Bandoeng (1920, now ITB), Geneeskundige Hoogeschool te Batavia (1927, now UI Faculty of Medicine), and Nederlandsch-Indische Artsenschool (1851, eventually UI). Post-1945 independence saw expansion through state university system in each province plus parallel Islamic system (IAIN → UIN expansion). Indonesia's 1998 Reformasi (end of Suharto era) brought democratisation of HE governance. Indonesian Independence 17 August 1945. Bahasa Indonesia national language. 6 official religions (Islam ~87%, Protestant Christianity ~7%, Catholic ~3%, Hindu ~1.7%, Buddhist ~0.7%, Confucian ~0.05%). Pancasila state ideology. World's largest archipelago (17,508+ islands). CURATOR-RESEARCH entries have web-verified .ac.id institutional TLDs; phones nulled per doctrine #4."
     },
-    "officialWebsite": "https://www.univpancasila.ac.id",
+    "officialWebsite": "https://univpancasila.ac.id",
     "admissionsUrl": null,
     "contactUrl": null,
     "deadlinesUrl": null,
@@ -53920,7 +53920,7 @@
       "tier": "tier_2_directory",
       "description": "Entry built 2026-05-15. IRAN MASSIVE EXPANSION Turn 1 of multi-turn build. Collector batch had 13 entries with SEVERE quality issues: (1) 10 of 13 websites were literal https://www.example.edu PLACEHOLDER URLs — a NEW collector failure mode beyond Pakistan Google-search URLs and Philippines slug-fabrication; doctrine #39 candidate. (2) 10 of 13 phones were +98-21-0000 ALL-ZERO PLACEHOLDER — even more blatant than Myanmar 123456 sequential. (3) No Queen's row leak (CSV format spared us this time). Top 3 collector (UT, Sharif, Amirkabir) had real PBX prefixes (+98-21-6111 / 6616 / 6454) — kept with notes enriched. 10 other collector entries had domains+phones curator-fixed (IUST, IUT, Shiraz, Ferdowsi, Tabriz, Allameh, Kharazmi, IUMS, TUMS, SBU). Plus 31 curator-research expansion adding: Tehran-based public flagships (Tarbiat Modares, K.N. Toosi, Imam Sadiq, Shahed); regional Ministry-of-Science universities across all provinces (Isfahan, Razi Kermanshah, Bu-Ali Sina Hamadan, Guilan Rasht, Yazd, Kashan, Mazandaran, Sistan-Baluchestan, Persian Gulf Bushehr, Urmia, Zanjan, Birjand); Ministry-of-Health Medical Sciences universities (parallel system — Shiraz UMS, Mashhad UMS, Isfahan UMS, Tabriz UMS, Shahid Beheshti UMS, Ahvaz Jundishapur — CRITICAL HERITAGE to ancient Gondishapur Academy 3rd-7th century, world's oldest medical school site); Islamic Azad University major branches (Tehran Science & Research, Central Tehran, Mashhad); religious universities (Al-Mustafa International Qom, University of Religions and Denominations Qom). HONEST CONTEXT preserved: 1979 Islamic Revolution, 1980-83 Cultural Revolution (universities closed for reform), 1980-88 Iran-Iraq War campus impacts, ongoing US/EU sanctions effects on international collaboration, female-enrollment realities (very high in STEM and medicine), Iranian student diaspora context, dual-ministry classification distinctive."
     },
-    "officialWebsite": "https://en.usb.ac.ir",
+    "officialWebsite": "https://usb.ac.ir",
     "admissionsUrl": null,
     "contactUrl": null,
     "deadlinesUrl": null,
@@ -54770,7 +54770,7 @@
       "tier": "tier_2_directory",
       "description": "Entry built 2026-05-15. IRAN MASSIVE EXPANSION Turn 1 of multi-turn build. Collector batch had 13 entries with SEVERE quality issues: (1) 10 of 13 websites were literal https://www.example.edu PLACEHOLDER URLs — a NEW collector failure mode beyond Pakistan Google-search URLs and Philippines slug-fabrication; doctrine #39 candidate. (2) 10 of 13 phones were +98-21-0000 ALL-ZERO PLACEHOLDER — even more blatant than Myanmar 123456 sequential. (3) No Queen's row leak (CSV format spared us this time). Top 3 collector (UT, Sharif, Amirkabir) had real PBX prefixes (+98-21-6111 / 6616 / 6454) — kept with notes enriched. 10 other collector entries had domains+phones curator-fixed (IUST, IUT, Shiraz, Ferdowsi, Tabriz, Allameh, Kharazmi, IUMS, TUMS, SBU). Plus 31 curator-research expansion adding: Tehran-based public flagships (Tarbiat Modares, K.N. Toosi, Imam Sadiq, Shahed); regional Ministry-of-Science universities across all provinces (Isfahan, Razi Kermanshah, Bu-Ali Sina Hamadan, Guilan Rasht, Yazd, Kashan, Mazandaran, Sistan-Baluchestan, Persian Gulf Bushehr, Urmia, Zanjan, Birjand); Ministry-of-Health Medical Sciences universities (parallel system — Shiraz UMS, Mashhad UMS, Isfahan UMS, Tabriz UMS, Shahid Beheshti UMS, Ahvaz Jundishapur — CRITICAL HERITAGE to ancient Gondishapur Academy 3rd-7th century, world's oldest medical school site); Islamic Azad University major branches (Tehran Science & Research, Central Tehran, Mashhad); religious universities (Al-Mustafa International Qom, University of Religions and Denominations Qom). HONEST CONTEXT preserved: 1979 Islamic Revolution, 1980-83 Cultural Revolution (universities closed for reform), 1980-88 Iran-Iraq War campus impacts, ongoing US/EU sanctions effects on international collaboration, female-enrollment realities (very high in STEM and medicine), Iranian student diaspora context, dual-ministry classification distinctive."
     },
-    "officialWebsite": "https://en.kmu.ac.ir",
+    "officialWebsite": "https://kmu.ac.ir",
     "admissionsUrl": null,
     "contactUrl": null,
     "deadlinesUrl": null,
@@ -67956,7 +67956,7 @@
       "tier": "tier_2_directory",
       "description": "Entry built 2026-05-15. LAOS MAJOR EXPANSION Turn 1. Collector batch had 5 entries with EXCELLENT quality covering ALL Laotian public universities (NUOL/Souphanouvong/Savannakhet/Champasak/UHS — Laos has only 5 public universities total). All real .edu.la domains, no Queen leak, no fabrication patterns. 4 collector phones null (wisely left blank rather than fabricate). 5 collector kept + ~17 curator-research expansion = ~22 total. Coverage: 5 public universities + Vientiane private colleges + regional technical institutes + Buddhist monastic education + international-partnership institutions. HONEST CONTEXT preserved: French Indochina 1893-1953 colonial legacy; 1953 independence; 1964-1973 US \"SECRET WAR\" — Laos became MOST-BOMBED COUNTRY PER CAPITA IN HUMAN HISTORY (~270M cluster munitions dropped in ~580,000 missions; ~30% unexploded ordnance still kills today; ~20,000 post-war UXO casualties); 1975 Pathet Lao takeover ending 600+ year Lao monarchy (Khun Borom legacy back to 1353); one-party LPRP state; Hmong CIA-allied refugee persecution post-1975; modern Chinese Belt and Road including Laos-China Railway 2021 ($6B+ debt concerns); Mekong River dam hydropower-export development. Buddhist majority (~65% Theravada) cultural context preserved."
     },
-    "officialWebsite": "https://www.uhs.edu.la",
+    "officialWebsite": "https://uhs.edu.la",
     "admissionsUrl": null,
     "contactUrl": null,
     "deadlinesUrl": null,
@@ -116540,9 +116540,9 @@
       "tier": "tier_1_official",
       "description": "Collector-provided URL preserved; phones/emails removed (uniform placeholders). Verified 2026-05-16."
     },
-    "officialWebsite": "https://new.gsu.by/",
+    "officialWebsite": "https://gsu.by/",
     "recognitionByDestination": [],
-    "admissionsUrl": "https://new.gsu.by/",
+    "admissionsUrl": "https://gsu.by/",
     "contactUrl": "https://new.gsu.by/",
     "deadlinesUrl": "https://new.gsu.by/",
     "deadlinesNote": "Belarusian academic year typically begins 1 September. International applicants apply via the Ministry of Education or directly; deadlines vary by institution.",
@@ -128522,9 +128522,9 @@
       "tier": "tier_1_official",
       "description": "URL corrected from collector's fabricated value. Phone+email nulled. Verified 2026-05-16."
     },
-    "officialWebsite": "https://en.univ-pau.fr/",
+    "officialWebsite": "https://www.univ-pau.fr/",
     "recognitionByDestination": [],
-    "admissionsUrl": "https://en.univ-pau.fr/",
+    "admissionsUrl": "https://www.univ-pau.fr/",
     "contactUrl": "https://en.univ-pau.fr/",
     "deadlinesUrl": "https://en.univ-pau.fr/",
     "deadlinesNote": "French academic year begins September. Non-EU/EEA applicants apply via 'Études en France' platform (CampusFrance) typically by mid-December to mid-January for autumn entry.",
@@ -193331,8 +193331,8 @@
     "city": "Cali",
     "region": "South America",
     "controlType": "private",
-    "officialWebsite": "https://usc.edu.co",
-    "admissionsUrl": "https://usc.edu.co",
+    "officialWebsite": "https://www.usc.edu.co",
+    "admissionsUrl": "https://www.usc.edu.co",
     "primaryLanguage": "Spanish",
     "subjects": [
       "Arts & Humanities",
@@ -204380,7 +204380,7 @@
       "tier": "tier_2_directory",
       "description": "Built 2026-08-08 by AlmiStudy AI research (4 parallel agents grounded in NUC approved list + Wikipedia + .edu.ng sites). Real NUC-recognised federal university. City/state/ownership cross-checked. officialWebsite included (agent-confident). No fabricated emails/phones. Part of Nigeria 3->222 enrichment."
     },
-    "officialWebsite": "https://www.fudutsinma.edu.ng",
+    "officialWebsite": "https://fudutsinma.edu.ng",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -227112,7 +227112,7 @@
       "tier": "tier_2_directory",
       "description": "Built 2026-08-08 by AlmiStudy AI research (parallel agents grounded in HEC approved list + Wikipedia + official sites). Real HEC-recognised public university. City/region/ownership cross-checked. officialWebsite included (agent-confident). No fabricated emails/phones."
     },
-    "officialWebsite": "https://www.gcu.edu.pk/",
+    "officialWebsite": "https://gcu.edu.pk/",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -235330,7 +235330,7 @@
       "tier": "tier_2_directory",
       "description": "Built 2026-08-08 by AlmiStudy AI research (parallel agents grounded in HEC approved list + Wikipedia + official sites). Real HEC-recognised public university. City/region/ownership cross-checked. officialWebsite included (agent-confident). No fabricated emails/phones."
     },
-    "officialWebsite": "https://www.gcwuf.edu.pk",
+    "officialWebsite": "https://gcwuf.edu.pk",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -274539,7 +274539,7 @@
       "tier": "tier_2_directory",
       "description": "Built 2026-08-08 by AlmiStudy AI research (parallel agents grounded in UGC approved list + Wikipedia + official sites). Real UGC-recognised state university. City/region/ownership cross-checked. officialWebsite included (agent-confident). No fabricated emails/phones."
     },
-    "officialWebsite": "http://www.bfuhs.ac.in",
+    "officialWebsite": "http://bfuhs.ac.in",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -278256,7 +278256,7 @@
       "tier": "tier_2_directory",
       "description": "Built 2026-08-08 by AlmiStudy AI research (parallel agents grounded in UGC approved list + Wikipedia + official sites). Real UGC-recognised state university. City/region/ownership cross-checked. officialWebsite included (agent-confident). No fabricated emails/phones."
     },
-    "officialWebsite": "https://www.mkuniversity.ac.in",
+    "officialWebsite": "https://mkuniversity.ac.in",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -283720,7 +283720,7 @@
       "tier": "tier_2_directory",
       "description": "Built 2026-08-08 by AlmiStudy AI research (parallel agents grounded in UGC approved list + Wikipedia + official sites). Real UGC-recognised state university. City/region/ownership cross-checked. officialWebsite included (agent-confident). No fabricated emails/phones."
     },
-    "officialWebsite": "https://unishivaji.ac.in",
+    "officialWebsite": "https://www.unishivaji.ac.in",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -388774,7 +388774,7 @@
       "tier": "tier_2_directory",
       "description": "Built by AlmiStudy AI research (agents grounded in MEC list + Wikipedia + official sites). Real MEC-recognised public university. City/region cross-checked. officialWebsite included (agent-confident). No fabricated emails/phones."
     },
-    "officialWebsite": "https://www.ufpa.br",
+    "officialWebsite": "https://ufpa.br",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -460001,7 +460001,7 @@
       "tier": "tier_2_directory",
       "description": "AlmiStudy AI deep research grounded in UGC + Wikipedia + official sites. Real UGC-recognised private university. officialWebsite included. No fabricated emails/phones."
     },
-    "officialWebsite": "daiict.ac.in",
+    "officialWebsite": "https://www.daiict.ac.in",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -470683,7 +470683,7 @@
       "tier": "tier_2_directory",
       "description": "AlmiStudy AI deep research grounded in UGC + Wikipedia + official sites. Real UGC-recognised private university. officialWebsite included. No fabricated emails/phones."
     },
-    "officialWebsite": "https://www.cgu-odisha.ac.in",
+    "officialWebsite": "https://cgu-odisha.ac.in",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -487445,7 +487445,7 @@
       "tier": "tier_2_directory",
       "description": "AlmiStudy AI deep research grounded in Kemendikbud + Wikipedia + official sites. Real Kemendikbud-recognised private university. officialWebsite included. No fabricated emails/phones."
     },
-    "officialWebsite": "https://www.umpwr.ac.id",
+    "officialWebsite": "https://umpwr.ac.id",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -488710,7 +488710,7 @@
       "tier": "tier_2_directory",
       "description": "AlmiStudy AI deep research grounded in Kemendikbud + Wikipedia + official sites. Real Kemendikbud-recognised public university. officialWebsite included. No fabricated emails/phones."
     },
-    "officialWebsite": "https://poltera.ac.id",
+    "officialWebsite": "https://www.poltera.ac.id",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -510218,7 +510218,7 @@
       "tier": "tier_2_directory",
       "description": "AlmiStudy AI deep research grounded in Kemendikbud + Wikipedia + official sites. Real Kemendikbud-recognised private university. officialWebsite included. No fabricated emails/phones."
     },
-    "officialWebsite": "https://www.unaim-wamena.ac.id",
+    "officialWebsite": "https://unaim-wamena.ac.id",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
@@ -555468,7 +555468,7 @@
       "tier": "tier_1_government_registry",
       "description": "Built 2026-12-18 from the owner-checked RR-453 file AlmiStudy_Russia_additions.json (sources in its README). Gaps were filled only from the institution's own website, fetched from the owner's PC; fields still unconfirmed stay null and render as not yet verified."
     },
-    "officialWebsite": "https://szgmu.ru/",
+    "officialWebsite": "https://www.szgmu.ru/",
     "admissionsUrl": null,
     "contactUrl": null,
     "admissionsEmail": null,
