@@ -1,0 +1,514 @@
+[
+  {
+    "universityId": "UNI_2913",
+    "key": "tuition",
+    "label": "Tuition per year, first-year undergraduates (mandatory student fees are extra)",
+    "amount": 35610,
+    "currency": "USD",
+    "studentType": "international",
+    "studentLabel": "students from outside the United States",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://finaid.gatech.edu/costs/undergraduate-costs",
+    "quotes": {
+      "figure": "First-Year Out of Country Cost On Campus Cost Off Campus Cost Tuition $35,610 $35,610",
+      "year": "2026-2027 Cost of Attendance",
+      "student": "Out of Country"
+    }
+  },
+  {
+    "universityId": "UNI_2128",
+    "key": "tuition-commerce",
+    "label": "Tuition per year, Commerce BComm",
+    "amount": 21700,
+    "currency": "EUR",
+    "studentType": "international",
+    "studentLabel": "students from outside the EU",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.ucc.ie/en/financeoffice/fees/schedules/internationalundergraduatefees202627/",
+    "quotes": {
+      "figure": "Commerce - BComm (Hons) - CK201 €21,700",
+      "year": "International Undergraduate Fees 2026/27 Name",
+      "student": "Non-EU Fee (Full Time)"
+    }
+  },
+  {
+    "universityId": "UNI_2128",
+    "key": "tuition-medicine",
+    "label": "Tuition per year, Medicine",
+    "amount": 52100,
+    "currency": "EUR",
+    "studentType": "international",
+    "studentLabel": "students from outside the EU",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.ucc.ie/en/financeoffice/fees/schedules/internationalundergraduatefees202627/",
+    "quotes": {
+      "figure": "Medicine - MB, BCh, BAO - CK701 €52,100",
+      "year": "International Undergraduate Fees 2026/27 Name",
+      "student": "Non-EU Fee (Full Time)"
+    }
+  },
+  {
+    "universityId": "UNI_0027",
+    "key": "tuition-bachelor",
+    "label": "Tuition per semester, bachelor's, new students",
+    "amount": 2300,
+    "amountMax": 3400,
+    "currency": "EUR",
+    "studentType": "international",
+    "studentLabel": "students from outside the EU/EEA",
+    "academicYear": "2027-2028",
+    "sourceUrl": "https://www.tum.de/en/studies/fees/tuition",
+    "quotes": {
+      "figure": "Bachelor's programs : 2,300 euros or 3,400 euros",
+      "year": "Tuition fees for international students from non-EU/EEA countries at TUM will increase for the winter semester 2027/28",
+      "student": "Tuition fees for international students from non-EU/EEA countries at TUM will increase for the winter semester 2027/28"
+    }
+  },
+  {
+    "universityId": "UNI_0027",
+    "key": "tuition-master",
+    "label": "Tuition per semester, master's, new students",
+    "amount": 4600,
+    "amountMax": 6800,
+    "currency": "EUR",
+    "studentType": "international",
+    "studentLabel": "students from outside the EU/EEA",
+    "academicYear": "2027-2028",
+    "sourceUrl": "https://www.tum.de/en/studies/fees/tuition",
+    "quotes": {
+      "figure": "Master’s programs : 4,600 or 6,800 euros",
+      "year": "Tuition fees for international students from non-EU/EEA countries at TUM will increase for the winter semester 2027/28",
+      "student": "Tuition fees for international students from non-EU/EEA countries at TUM will increase for the winter semester 2027/28"
+    }
+  },
+  {
+    "universityId": "UNI_2144",
+    "key": "tuition-highest",
+    "label": "Highest tuition per year (less with a lower family income)",
+    "amount": 3943.04,
+    "currency": "EUR",
+    "studentType": "all",
+    "studentLabel": "all students",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/laurea-laurea-magistrale-and-single-cycle-programmes",
+    "quotes": {
+      "figure": "the amount gradually increases up to a maximum of € 3,943.04",
+      "year": "You are a future student of the 2026/2027 academic year",
+      "student": ""
+    }
+  },
+  {
+    "universityId": "UNI_2006",
+    "key": "tuition-bachelor-non-eu",
+    "label": "Tuition per year, bachelor's (national rate; the university may grant a waiver)",
+    "amount": 2902,
+    "currency": "EUR",
+    "studentType": "international",
+    "studentLabel": "students from outside the EU/EEA/Switzerland",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.campusfrance.org/en/tuition-fees-France",
+    "quotes": {
+      "figure": "€2,902 per year for a Bachelor's degree program",
+      "year": "For the 2026–2027 academic year, tuition fees are: €2,902",
+      "student": "Students who are not nationals of the European Union (EU), the European Economic Area (EEA), or Switzerland are subject to differentiated tuition fees"
+    }
+  },
+  {
+    "universityId": "UNI_2006",
+    "key": "tuition-master-non-eu",
+    "label": "Tuition per year, master's (national rate; the university may grant a waiver)",
+    "amount": 3950,
+    "currency": "EUR",
+    "studentType": "international",
+    "studentLabel": "students from outside the EU/EEA/Switzerland",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.campusfrance.org/en/tuition-fees-France",
+    "quotes": {
+      "figure": "€3,950 per year for a Master's degree program",
+      "year": "For the 2026–2027 academic year, tuition fees are: €2,902",
+      "student": "Students who are not nationals of the European Union (EU), the European Economic Area (EEA), or Switzerland are subject to differentiated tuition fees"
+    }
+  },
+  {
+    "universityId": "UNI_2006",
+    "key": "tuition-bachelor-eu",
+    "label": "Tuition per year, bachelor's (national rate)",
+    "amount": 178,
+    "currency": "EUR",
+    "studentType": "eu",
+    "studentLabel": "EU/EEA/Swiss students",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.campusfrance.org/en/tuition-fees-France",
+    "quotes": {
+      "figure": "€178 per year for a Bachelor's degree program",
+      "year": "tuition fees for the 2026–2027 academic year are: €178",
+      "student": "For students who are nationals of the European Union (EU), the European Economic Area (EEA), or Switzerland"
+    }
+  },
+  {
+    "universityId": "UNI_2006",
+    "key": "tuition-master-eu",
+    "label": "Tuition per year, master's (national rate)",
+    "amount": 255,
+    "currency": "EUR",
+    "studentType": "eu",
+    "studentLabel": "EU/EEA/Swiss students",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.campusfrance.org/en/tuition-fees-France",
+    "quotes": {
+      "figure": "€255 per year for a Master's degree program",
+      "year": "tuition fees for the 2026–2027 academic year are: €178",
+      "student": "For students who are nationals of the European Union (EU), the European Economic Area (EEA), or Switzerland"
+    }
+  },
+  {
+    "universityId": "UNI_1991",
+    "key": "tuition-bachelor-non-eu",
+    "label": "Tuition per year, bachelor's (national rate; the university may grant a waiver)",
+    "amount": 2902,
+    "currency": "EUR",
+    "studentType": "international",
+    "studentLabel": "students from outside the EU/EEA/Switzerland",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.campusfrance.org/en/tuition-fees-France",
+    "quotes": {
+      "figure": "€2,902 per year for a Bachelor's degree program",
+      "year": "For the 2026–2027 academic year, tuition fees are: €2,902",
+      "student": "Students who are not nationals of the European Union (EU), the European Economic Area (EEA), or Switzerland are subject to differentiated tuition fees"
+    }
+  },
+  {
+    "universityId": "UNI_1991",
+    "key": "tuition-master-non-eu",
+    "label": "Tuition per year, master's (national rate; the university may grant a waiver)",
+    "amount": 3950,
+    "currency": "EUR",
+    "studentType": "international",
+    "studentLabel": "students from outside the EU/EEA/Switzerland",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.campusfrance.org/en/tuition-fees-France",
+    "quotes": {
+      "figure": "€3,950 per year for a Master's degree program",
+      "year": "For the 2026–2027 academic year, tuition fees are: €2,902",
+      "student": "Students who are not nationals of the European Union (EU), the European Economic Area (EEA), or Switzerland are subject to differentiated tuition fees"
+    }
+  },
+  {
+    "universityId": "UNI_1991",
+    "key": "tuition-bachelor-eu",
+    "label": "Tuition per year, bachelor's (national rate)",
+    "amount": 178,
+    "currency": "EUR",
+    "studentType": "eu",
+    "studentLabel": "EU/EEA/Swiss students",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.campusfrance.org/en/tuition-fees-France",
+    "quotes": {
+      "figure": "€178 per year for a Bachelor's degree program",
+      "year": "tuition fees for the 2026–2027 academic year are: €178",
+      "student": "For students who are nationals of the European Union (EU), the European Economic Area (EEA), or Switzerland"
+    }
+  },
+  {
+    "universityId": "UNI_1991",
+    "key": "tuition-master-eu",
+    "label": "Tuition per year, master's (national rate)",
+    "amount": 255,
+    "currency": "EUR",
+    "studentType": "eu",
+    "studentLabel": "EU/EEA/Swiss students",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.campusfrance.org/en/tuition-fees-France",
+    "quotes": {
+      "figure": "€255 per year for a Master's degree program",
+      "year": "tuition fees for the 2026–2027 academic year are: €178",
+      "student": "For students who are nationals of the European Union (EU), the European Economic Area (EEA), or Switzerland"
+    }
+  },
+  {
+    "universityId": "UNI_2486",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://assets-oxweb.admin.ox.ac.uk/2026-08/Undergraduate%20Fees%20and%20Funding%20booklet%202026.WEB_.pdf",
+    "quotes": null,
+    "reason": "the amounts are only in a PDF, which the checker cannot read"
+  },
+  {
+    "universityId": "UNI_2488",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.imperial.ac.uk/students/fees-and-funding/tuition-fees/undergraduate-tuition-fees/2026-27/faculty-of-engineering/",
+    "quotes": null,
+    "reason": "each table row mixes the home and overseas fee, so the checker cannot prove one alone"
+  },
+  {
+    "universityId": "UNI_2517",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.aber.ac.uk/en/study-with-us/fees/undergrad/tuition-fees",
+    "quotes": null,
+    "reason": "the page gives a start month, not an academic year"
+  },
+  {
+    "universityId": "UNI_2491",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.kcl.ac.uk/study/undergraduate/fees-and-funding/tuition-fees",
+    "quotes": null,
+    "reason": "the fees are only on the course pages"
+  },
+  {
+    "universityId": "UNI_2953",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://catalog.asu.edu/tuitionandfees/fall26international",
+    "quotes": null,
+    "reason": "the page gives one term, not an academic year"
+  },
+  {
+    "universityId": "UNI_0013",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.mcgill.ca/student-accounts/files/student-accounts/new_intl_ugrad_degree_students_admitted_2026-27_0.pdf",
+    "quotes": null,
+    "reason": "the amounts are only in a PDF, which the checker cannot read"
+  },
+  {
+    "universityId": "UNI_2614",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://registrar.mcmaster.ca/fees/undergraduate/",
+    "quotes": null,
+    "reason": "the amounts are only in a spreadsheet, which the checker cannot read"
+  },
+  {
+    "universityId": "UNI_0015",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.ualberta.ca/registrar/costs-tuition-fees/undergraduate-tuition/fall-winter-tuition-for-international-students.html",
+    "quotes": null,
+    "reason": "the site refuses automatic reading"
+  },
+  {
+    "universityId": "UNI_0100",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.sydney.edu.au/study/fees-and-loans/international-student-tuition-fees.html",
+    "quotes": null,
+    "reason": "each table row mixes the 2026 and 2027 fee, so the checker cannot prove one alone"
+  },
+  {
+    "universityId": "UNI_0098",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/fees-and-payments",
+    "quotes": null,
+    "reason": "the site refuses automatic reading"
+  },
+  {
+    "universityId": "UNI_0101",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.unsw.edu.au/study/your-future/cost-of-studying-in-Australia",
+    "quotes": null,
+    "reason": "the page gives a general range without an academic year"
+  },
+  {
+    "universityId": "UNI_0028",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.lmu.de/en/workspace-for-students/abc-study-guide/fees-and-tuition-fees/",
+    "quotes": null,
+    "reason": "the page says no tuition is charged and gives no amount or current year"
+  },
+  {
+    "universityId": "UNI_0029",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.uni-heidelberg.de/en/study/management-of-studies/semester-fees",
+    "quotes": null,
+    "reason": "the page gives no academic year"
+  },
+  {
+    "universityId": "UNI_2127",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.tcd.ie/courses/undergraduate/fees/",
+    "quotes": null,
+    "reason": "each table row mixes the EU and non-EU fee, so the checker cannot prove one alone"
+  },
+  {
+    "universityId": "UNI_2129",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.universityofgalway.ie/student-fees/how-much/undergraduate-fees/",
+    "quotes": null,
+    "reason": "each table row mixes the EU and non-EU fee, so the checker cannot prove one alone"
+  },
+  {
+    "universityId": "UNI_1575",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://oidb.metu.edu.tr/en/tuition-fee-amounts",
+    "quotes": null,
+    "reason": "the international fees are in a separate document"
+  },
+  {
+    "universityId": "UNI_2107",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.med.u-szeged.hu/english/fees-and-discounts/tuition-fees",
+    "quotes": null,
+    "reason": "each table row mixes semester and year fees, so the checker cannot prove one alone"
+  },
+  {
+    "universityId": "UNI_2109",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://semmelweis.hu/admission/programs/medicine",
+    "quotes": null,
+    "reason": "the page gives a start month, not an academic year"
+  },
+  {
+    "universityId": "UNI_2106",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://edu.unideb.hu/p/tuition-fees",
+    "quotes": null,
+    "reason": "the amounts are only in a PDF, which the checker cannot read"
+  },
+  {
+    "universityId": "UNI_2143",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/tuition-fees-and-exemptions/reduced-fixed-fee-for-citizens-of-particularly-poor-and-developing-countries-or-non-eu-non-oecd-countries",
+    "quotes": null,
+    "reason": "the fee is a sum of two amounts and depends on nationality and income"
+  },
+  {
+    "universityId": "UNI_2142",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://www.uniroma1.it/en/pagina/tuition-fees-and-benefits",
+    "quotes": null,
+    "reason": "the amounts are on other pages and depend on income"
+  },
+  {
+    "universityId": "UNI_2002",
+    "key": "tuition",
+    "label": "Tuition, international students",
+    "amount": null,
+    "currency": null,
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": null,
+    "sourceUrl": "https://psl.eu/en",
+    "quotes": null,
+    "reason": "PSL is a group of schools that set their own fees; its fee page has not been found"
+  }
+]

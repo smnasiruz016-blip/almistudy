@@ -6,6 +6,8 @@ import {
   getCountryBySlug,
   getUniversitiesByCountrySlug
 } from "@/lib/page-relations";
+import { Fees } from "@/components/Fees";
+import { feesOf } from "@/lib/fees/current";
 import {
   StudyMasterHook,
   StudyMasterAntiAgent,
@@ -28,6 +30,10 @@ export function generateStaticParams() {
 // render or ISR write.
 export const dynamicParams = false;
 export const revalidate = false;
+// Static even while it reads the fee store: only the daily fee check renders a page again (revalidatePath).
+export const dynamic = "force-static";
+// ...and never an old copy of the store: without this, a build may reuse the answer of an earlier build.
+export const fetchCache = "force-no-store";
 
 export async function generateMetadata({
   params
@@ -69,6 +75,7 @@ export default async function CountryPage({
   if (!country) notFound();
 
   const unis = getUniversitiesByCountrySlug(slug);
+  const fees = await feesOf(unis);
 
   // Real aggregates derived only from the verified set — no fabricated numbers.
   const splitList = (v: string | null) =>
@@ -262,12 +269,18 @@ export default async function CountryPage({
                     <dd>{u.englishTestNote}</dd>
                   </>
                 ) : null}
-                {u.tuitionNote ? (
+                <dt className="text-xs uppercase tracking-wide text-zinc-500 sm:pt-0.5">
+                  Tuition
+                </dt>
+                <dd>
+                  <Fees fees={fees.get(u.id)} website={u.officialWebsite} />
+                </dd>
+                {u.studyAdvice ? (
                   <>
                     <dt className="text-xs uppercase tracking-wide text-zinc-500 sm:pt-0.5">
-                      Tuition
+                      Advice
                     </dt>
-                    <dd>{u.tuitionNote}</dd>
+                    <dd>{u.studyAdvice}</dd>
                   </>
                 ) : null}
                 {u.scholarshipsAvailable ? (

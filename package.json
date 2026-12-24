@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/uniqueness-gate.mjs && node scripts/rr495-claims-gate.mjs && node scripts/rr495-claims-gate.mjs --red && tsx scripts/rr451-data-gate.mts && tsx scripts/rr453-data-gate.mts && tsx scripts/rr457-data-gate.mts && tsx scripts/rr468-data-gate.mts && tsx scripts/isr-cost-gate.mts && tsx scripts/sitemap-prebuild-gate.mts && tsx scripts/rr493-visibility-gate.mts && next build",
+    "build": "node scripts/uniqueness-gate.mjs && node scripts/rr495-claims-gate.mjs && node scripts/rr495-claims-gate.mjs --red && tsx scripts/rr451-data-gate.mts && tsx scripts/rr453-data-gate.mts && tsx scripts/rr457-data-gate.mts && tsx scripts/rr468-data-gate.mts && tsx scripts/isr-cost-gate.mts && tsx scripts/sitemap-prebuild-gate.mts && tsx scripts/rr493-visibility-gate.mts && tsx scripts/fees-gate.mts && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "validate:data": "node scripts/validate-universities.mjs",
+    "fees": "tsx scripts/fees.mts",
+    "gate:fees": "tsx scripts/fees-gate.mts && tsx scripts/fees-gate.mts --red",
     "gate:isr": "tsx scripts/isr-cost-gate.mts",
     "gate:sitemap": "tsx scripts/sitemap-prebuild-gate.mts",
     "gate:rr451": "tsx scripts/rr451-data-gate.mts",
@@ -19,6 +21,7 @@
   },
   "dependencies": {
     "@smnasiruz016-blip/almi-data": "^0.4.0",
+    "@vercel/blob": "^3.0.1",
     "next": "16.2.6",
     "react": "19.2.4",
     "react-dom": "19.2.4"

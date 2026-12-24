@@ -1,0 +1,258 @@
+[
+  {
+    "universityId": "UNI_0159",
+    "key": "registration",
+    "label": "Annual registration fee",
+    "currency": "ISK",
+    "studentType": "all",
+    "studentLabel": "all students",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://english.hi.is/regulation-tariff-university-iceland-various-services-students/tuition-fees-etc/and-collection-and",
+    "amount": 100000,
+    "quotes": {
+      "figure": "From the academic year 2026 – 2027 the registration fee is ISK 100.000",
+      "year": "From the academic year 2026 – 2027 the registration fee is ISK 100.000",
+      "student": ""
+    }
+  },
+  {
+    "universityId": "UNI_0159",
+    "key": "tuition-ba",
+    "label": "Tuition per year, BA programmes",
+    "currency": "ISK",
+    "studentType": "international",
+    "studentLabel": "students from outside the EEA",
+    "academicYear": "2027-2028",
+    "sourceUrl": "https://english.hi.is/regulation-tariff-university-iceland-various-services-students/tuition-fees-etc/and-collection-and",
+    "amount": 1450000,
+    "quotes": {
+      "figure": "SoE Faculty of Education and Diversity International Studies in Education BA 1.450.000 SoH Faculty of Icelandic and Comparative Cultural Studies Icelandic as a second language BA 1.450.000 SoH Faculty of Languages and Cultures Danish BA 1.450.000 SoH Faculty of Languages and Cultures English BA 1.450.000 SoH Faculty of Languages and Cultures French Studies BA 1.450.000 SoH Faculty of Languages and Cultures Spanish BA 1.450.000 SoH Faculty of Languages and Cultures German BA 1.450.000",
+      "year": "Tuition fees (ISK) the academic year 2027-2028",
+      "student": "Tuition fees for non-EEA students UNDERGRADUATE"
+    }
+  },
+  {
+    "universityId": "UNI_0159",
+    "key": "tuition-diploma",
+    "label": "Tuition per year, undergraduate diplomas",
+    "currency": "ISK",
+    "studentType": "international",
+    "studentLabel": "students from outside the EEA",
+    "academicYear": "2027-2028",
+    "sourceUrl": "https://english.hi.is/regulation-tariff-university-iceland-various-services-students/tuition-fees-etc/and-collection-and",
+    "amount": 1300000,
+    "quotes": {
+      "figure": "SoH Faculty of Icelandic and Comparative Cultural Studies Icelandic as a second language, for Practical Purposes Diploma 1.300.000 SoH Faculty of Languages and Cultures English for Academic Purposes Diploma 1.300.000 SoH Faculty of Languages and Cultures Italian Diploma 1.300.000 SoH Faculty of Languages and Cultures French Diploma 1.300.000 SoH Faculty of Languages and Cultures Korean Studies Diploma 1.300.000 SoH Faculty of Languages and Cultures Polish Studies Diploma 1.300.000 SoH Faculty of Languages and Cultures Spanish Diploma 1.300.000 SoH Faculty of Languages and Cultures Swedish Diploma 1.300.000 SoH Faculty of Languages and Cultures German Diploma 1.300.000 SoH Faculty of Languages and Cultures Chinese Studies Diploma 1.300.000 SoH Faculty of Languages and Cultures Japanese Language and Culture Diploma 1.300.000 SoH Faculty of Languages and Cultures French for international relations Diploma 1.300.000 SoH Faculty of Languages and Cultures Danish Diploma 1.300.000",
+      "year": "Tuition fees (ISK) the academic year 2027-2028",
+      "student": "Tuition fees for non-EEA students UNDERGRADUATE"
+    }
+  },
+  {
+    "universityId": "UNI_0159",
+    "key": "tuition-master",
+    "label": "Tuition per year, master's programmes (MA and MS)",
+    "currency": "ISK",
+    "studentType": "international",
+    "studentLabel": "students from outside the EEA",
+    "academicYear": "2027-2028",
+    "sourceUrl": "https://english.hi.is/regulation-tariff-university-iceland-various-services-students/tuition-fees-etc/and-collection-and",
+    "amount": 2350000,
+    "amountMax": 3250000,
+    "quotes": {
+      "figure": "SoH Faculty of Philosophy, History and Archaeology Practical Archaeology MA 2.800.000 SoH Faculty of Philosophy, History and Archaeology Historical Archaeology MA 2.350.000 SoE Faculty of Education and Diversity International Studies in Education MA 2.350.000 SSS Faculty of Sociology, Anthropology and Folkloristics Methodology MA 2.350.000 SSS Faculty of Sociology, Anthropology and Folkloristics Criminology MA 2.350.000 SSS Faculty of Sociology, Anthropology and Folkloristics Sociology MA 2.350.000 SSS Faculty of Sociology, Anthropology and Folkloristics Global Studies MA 2.350.000 SSS Faculty of Sociology, Anthropology and Folkloristics Anthropology MA 2.350.000 SSS Faculty of Social Work Gerontology MA 2.800.000 SoH Faculty of Icelandic and Comparative Cultural Studies Medieval Icelandic Studies MA 2.350.000 SoH Faculty of Icelandic and Comparative Cultural Studies Cultural Studies MA 2.350.000 SoH Faculty of Icelandic and Comparative Cultural Studies Viking and Medieval Norse Studies MA 2.350.000 SoH Faculty of Languages and Cultures Literature, Culture and Media MA 2.350.000 SoH Faculty of Languages and Cultures Danish MA 2.350.000 SoH Faculty of Languages and Cultures English Studies MA 2.350.000 SoH Faculty of Languages and Cultures French Studies MA 2.350.000 SoH Faculty of Languages and Cultures Spanish MA 2.350.000 SoH Faculty of Languages and Cultures German MA 2.350.000 SSS Faculty of Political Science International Affairs MA 2.350.000 SSS Faculty of Political Science Political Science MA 2.350.000 SSS Faculty of Business Administration International Business and Project Management MA 2.350.000 SENS Faculty of Industrial Engineering, Mechanical Engineering and Computer Science Software Engineering MS 3.250.000 SENS Faculty of Industrial Engineering, Mechanical Engineering and Computer Science Computational Engineering MS 3.250.000 SENS Faculty of Industrial Engineering, Mechanical Engineering and Computer Science Computer Science MS 2.800.000 SENS Faculty of Industrial Engineering, Mechanical Engineering and Computer Science Mechanical Engineering MS 3.250.000 SENS Faculty of Earth Science Geophysics MS 3.250.000 SENS Faculty of Earth Science Geology MS 3.250.000 SENS Faculty of Earth Science Earth Science MS 3.250.000 SENS Faculty of Life and Environmental Sciences Tourism Studies MS 2.350.000 SENS Faculty of Life and Environmental Sciences Geography MS 3.250.000 SENS Faculty of Life and Environmental Sciences Biochemistry and Molecular Biology MS 3.250.000 SENS Faculty of Life and Environmental Sciences Biology MS 3.250.000 SENS Faculty of Life and Environmental Sciences Bioinformatics MS 3.250.000 SHS Faculty of Medicine Medical Life Science MS 3.250.000 SHS Faculty of Food Science and Nutrition Food Science MS 3.250.000 SENS Faculty of Electrical and Computer Engineering Electrical and Computer Engineering MS 3.250.000 SENS Faculty of Physical Sciences Physics MS 3.250.000 SENS Faculty of Physical Sciences Chemistry MS 3.250.000 SENS Faculty of Physical Sciences Data Science MS 3.250.000 SENS Faculty of Physical Sciences Mathematics MS 2.800.000 SENS Faculty of Physical Sciences Statistics MS 2.800.000 SENS Faculty of Physical Sciences Engineering Physics MS 3.250.000 SENS Faculty of Civil and Environmental Engineering Civil Engineering MS 3.250.000 SENS Faculty of Civil and Environmental Engineering Environmental Engineering MS 3.250.000 Interdisciplinary postgraduate studies Public Health Sciences, Epidemiology and Biostatistics MS 3.250.000 Interdisciplinary postgraduate studies Health Sciences MS 3.250.000 Interdisciplinary postgraduate studies Applied Biotechnology MS 3.250.000 Interdisciplinary postgraduate studies Environmental and Natural Resources MS 3.250.000",
+      "year": "Tuition fees (ISK) the academic year 2027-2028",
+      "student": "Tuition fees for non-EEA students POSTGRADUATE"
+    }
+  },
+  {
+    "universityId": "UNI_0161",
+    "key": "registration",
+    "label": "Annual registration fee",
+    "currency": "ISK",
+    "studentType": "all",
+    "studentLabel": "all students",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.unak.is/english/moya/news/updated-regulations-on-the-fee-schedule-of-unak",
+    "amount": 100000,
+    "quotes": {
+      "figure": "raises the registration fee to ISK 100,000",
+      "year": "increasing the registration fee for the 2026–2027 academic year",
+      "student": ""
+    }
+  },
+  {
+    "universityId": "UNI_0161",
+    "key": "tuition-undergraduate",
+    "label": "Tuition per year, undergraduate programmes",
+    "currency": "ISK",
+    "studentType": "international",
+    "studentLabel": "students from outside the EU/EEA/EFTA",
+    "academicYear": "2027-2028",
+    "sourceUrl": "https://www.unak.is/english/study/application/tuition-fees",
+    "amount": 1100000,
+    "amountMax": 2000000,
+    "quotes": {
+      "figure": "Undergraduate programmes Programme Annual tuition fee (ISK) Alcohol and Drug Counselling, BS (180 ECTS) 1,600,000 Aquaculture, BS (180 ECTS) 2,000,000 Biotechnology, BS (180 ECTS) 2,000,000 Business Administration, BS (180 ECTS) 1,200,000 Business Administration with a minor in Fisheries Science, BS (180 ECTS) 1,200,000 Educational Studies, B.Ed. (180 ECTS) 1,600,000 Fisheries Science, BS (180 ECTS) 2,000,000 Fisheries Science and Business Administration, BS (240 ECTS) 1,900,000 Law, BA (180 ECTS) 1,200,000 Media Studies, BA (180 ECTS) 1,200,000 Media Studies with Icelandic as a Second Language, BA (240 ECTS) 1,100,000 Modern Studies, BA (180 ECTS) 1,200,000 Modern Studies with Icelandic as a Second Language, BA (240 ECTS) 1,100,000 Nursing Studies, BS (240 ECTS) 1,900,000 Occupational Therapy Studies, BS (180 ECTS) 1,600,000 Preschool and Primary Education, Diploma (120 ECTS) 1,600,000 Preschool Studies with Icelandic as a Second Language, B.Ed. (240 ECTS) 1,500,000 Psychology, BS (180 ECTS) 1,600,000 Psychology with Icelandic as a Second Language, BS (240 ECTS) 1,500,000 Social Sciences, BA (180 ECTS) 1,200,000 Social Sciences with Icelandic as a Second Language, BA (240 ECTS) 1,100,000 Vocational Studies for Licensed Practical Nurses, Diploma (60 ECTS) 1,850,000",
+      "year": "annual tuition fees for each study programme for the 2027–2028 academic year",
+      "student": "Students who are citizens of countries outside the EU/EEA/EFTA and begin a study programme in autumn 2027 or later must pay tuition fees"
+    }
+  },
+  {
+    "universityId": "UNI_0161",
+    "key": "tuition-postgraduate",
+    "label": "Tuition per year, postgraduate programmes",
+    "currency": "ISK",
+    "studentType": "international",
+    "studentLabel": "students from outside the EU/EEA/EFTA",
+    "academicYear": "2027-2028",
+    "sourceUrl": "https://www.unak.is/english/study/application/tuition-fees",
+    "amount": 1000000,
+    "amountMax": 4250000,
+    "quotes": {
+      "figure": "Postgraduate programmes Programme Annual tuition fee (ISK) Dementia Co-ordination, Diploma (60 ECTS) 3,400,000 Educational Counselling and Professional Development, Diploma (60 ECTS) 1,050,000 Educational Science, M.A. (120 ECTS) 1,950,000 Educational Science, Diploma (60 ECTS) 1,050,000 Educational Studies, M.Ed. (120 ECTS) 2,350,000 Health Sciences, M.S. (120 ECTS) 4,250,000 Law, M.L. (120 ECTS) 1,950,000 Management of Organisations, M.M. / M.S. (90 ECTS) Year 1: 1,950,000 Year 2: 1,000,000 Marine Resource Management, M.S. (120 ECTS) 1,950,000 Master of Arts by Research, M.A. (120 ECTS) 1,950,000 Master of Practice in Occupational Therapy, Master's (90 ECTS) Year 1: 2,350,000 Year 2: 2,150,000 Master of Science in Occupational Therapy, M.S. (120 ECTS) 2,350,000 Master of Teaching, MT (120 ECTS) 2,350,000 Natural Resource Sciences, M.S. (120 ECTS) 2,700,000 Nursing Studies, M.S. (120 ECTS) 4,250,000 Polar Law, LL.M. (90 ECTS) Year 1: 1,950,000 Year 2: 1,000,000 Polar Law, M.A. (120 ECTS) 1,950,000 Polar Law, Diploma (60 ECTS) 1,050,000 Psychology, M.S. (120 ECTS) 2,350,000 Teaching Icelandic as a Second Language, M.A. (120 ECTS) 1,950,000 Teaching Icelandic as a Second Language, Diploma (60 ECTS) 1,050,000",
+      "year": "annual tuition fees for each study programme for the 2027–2028 academic year",
+      "student": "Students who are citizens of countries outside the EU/EEA/EFTA and begin a study programme in autumn 2027 or later must pay tuition fees"
+    }
+  },
+  {
+    "universityId": "UNI_0162",
+    "key": "registration",
+    "label": "Annual admission and registration fee",
+    "currency": "ISK",
+    "studentType": "all",
+    "studentLabel": "all students",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.bifrost.is/english/study/tuition_fees",
+    "amount": 100000,
+    "quotes": {
+      "figure": "Admission and Registration Fee 100.000 ISK",
+      "year": "Admission 2026-2027 Admission and Registration Fee 100.000 ISK",
+      "student": ""
+    }
+  },
+  {
+    "universityId": "UNI_0163",
+    "key": "tuition-design",
+    "label": "Tuition per year: architecture, fine art, design, arts education",
+    "currency": "ISK",
+    "studentType": "international",
+    "studentLabel": "students from outside the EEA, Faroe Islands, Greenland and Switzerland",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.lhi.is/en/about-iua/tuition-and-fees/tuition-fee/",
+    "amount": 4500000,
+    "quotes": {
+      "figure": "Department of Architecture ISK 4,500,000,- Department of Fine Art ISK 4,500,000,- Department of Design ISK 4,500,000,- Department of Arts Education ISK 4.500.000,-",
+      "year": "Tuition fee is per academic year and as follows for the academic year of 2026 – 2027",
+      "student": "tuition fees will apply for students from outside the EEA, Faroe Islands, Greenland and Switzerland"
+    }
+  },
+  {
+    "universityId": "UNI_0163",
+    "key": "tuition-performing",
+    "label": "Tuition per year: music, performing arts, film",
+    "currency": "ISK",
+    "studentType": "international",
+    "studentLabel": "students from outside the EEA, Faroe Islands, Greenland and Switzerland",
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://www.lhi.is/en/about-iua/tuition-and-fees/tuition-fee/",
+    "amount": 5500000,
+    "quotes": {
+      "figure": "Department of Music ISK 5,500,000,- Department of Performing Arts ISK 5,500,000,- Department of Film ISK 5.500.000,-",
+      "year": "Tuition fee is per academic year and as follows for the academic year of 2026 – 2027",
+      "student": "tuition fees will apply for students from outside the EEA, Faroe Islands, Greenland and Switzerland"
+    }
+  },
+  {
+    "universityId": "UNI_0163",
+    "key": "registration",
+    "label": "Annual registration fee",
+    "currency": "ISK",
+    "studentType": "all",
+    "studentLabel": "all students",
+    "amount": 100000,
+    "academicYear": null,
+    "sourceUrl": "https://www.lhi.is/en/about-iua/tuition-and-fees/",
+    "quotes": {
+      "figure": "The annual registration fee at the school is ISK 100,000",
+      "year": "",
+      "student": ""
+    }
+  },
+  {
+    "universityId": "UNI_0165",
+    "key": "tuition-equine",
+    "label": "Tuition per year, Equine Studies MS",
+    "currency": "ISK",
+    "studentType": "international",
+    "studentLabel": "students from outside the EEA",
+    "academicYear": "2027-2028",
+    "sourceUrl": "https://english.hi.is/regulation-tariff-university-iceland-various-services-students/tuition-fees-etc/and-collection-and",
+    "amount": 5150000,
+    "quotes": {
+      "figure": "UIH Faculty of Equine Studies Equine Studies MS 5.150.000",
+      "year": "Tuition fees (ISK) the academic year 2027-2028",
+      "student": "Tuition fees for non-EEA students POSTGRADUATE"
+    }
+  },
+  {
+    "universityId": "UNI_0165",
+    "key": "tuition-tourism",
+    "label": "Tuition per year, rural tourism MA programmes",
+    "currency": "ISK",
+    "studentType": "international",
+    "studentLabel": "students from outside the EEA",
+    "academicYear": "2027-2028",
+    "sourceUrl": "https://english.hi.is/regulation-tariff-university-iceland-various-services-students/tuition-fees-etc/and-collection-and",
+    "amount": 2350000,
+    "quotes": {
+      "figure": "UIH Faculty of Rural Tourism Sustainable Rural Development MA 2.350.000 UIH Faculty of Rural Tourism Tourism Studies MA 2.350.000",
+      "year": "Tuition fees (ISK) the academic year 2027-2028",
+      "student": "Tuition fees for non-EEA students POSTGRADUATE"
+    }
+  },
+  {
+    "universityId": "UNI_0165",
+    "key": "tuition-aquaculture",
+    "label": "Tuition per year, aquaculture and fish biology MS programmes",
+    "currency": "ISK",
+    "studentType": "international",
+    "studentLabel": "students from outside the EEA",
+    "academicYear": "2027-2028",
+    "sourceUrl": "https://english.hi.is/regulation-tariff-university-iceland-various-services-students/tuition-fees-etc/and-collection-and",
+    "amount": 3250000,
+    "quotes": {
+      "figure": "UIH Faculty of Aquaculture and Fish Biology Nordic Master Program in Sustainable Production and Utilization of Marine Bio resources MS 3.250.000 UIH Faculty of Aquaculture and Fish Biology Sustainable Production in Aquaculture MS 3.250.000 UIH Faculty of Aquaculture and Fish Biology Aquatic Biology MS 3.250.000",
+      "year": "Tuition fees (ISK) the academic year 2027-2028",
+      "student": "Tuition fees for non-EEA students POSTGRADUATE"
+    }
+  },
+  {
+    "universityId": "UNI_0164",
+    "key": "registration",
+    "label": "Annual registration fee",
+    "currency": "ISK",
+    "studentType": "all",
+    "studentLabel": "all students",
+    "amount": 75000,
+    "academicYear": null,
+    "sourceUrl": "https://lbhi.is/study-programmes/apply-for-studies/registration-fees",
+    "quotes": {
+      "figure": "only an annual registration fee of ISK 75,000",
+      "year": "",
+      "student": ""
+    }
+  },
+  {
+    "universityId": "UNI_0160",
+    "key": "tuition",
+    "label": "Tuition per semester",
+    "amount": null,
+    "currency": "ISK",
+    "studentType": null,
+    "studentLabel": null,
+    "academicYear": "2026-2027",
+    "sourceUrl": "https://en.ru.is/en/namid/um-namid/skolagjold",
+    "quotes": null,
+    "reason": "the amounts are only in a PDF, which the checker cannot read"
+  }
+]

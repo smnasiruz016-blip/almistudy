@@ -1,6 +1,7 @@
 import publishable from "@/lib/universities-publishable.json";
 import merges from "@/lib/university-merges.json";
 import { getCanonicalSubjects, type SubjectSlug } from "./subject-mapper";
+import { adviceOnly, withoutFeeFigures } from "./fees/core";
 
 export type University = {
   id: string;
@@ -17,7 +18,8 @@ export type University = {
   categoryTags: string[];
   scholarshipsAvailable: string | null;
   englishTestNote: string | null;
-  tuitionNote: string | null;
+  /** the safety, visa and recognition advice of the old tuition line. Its fee words are never shown: fees come from lib/fees */
+  studyAdvice?: string | null;
   studentNotes: string | null;
   contactUrl?: string;
   admissionsEmail?: string;
@@ -76,9 +78,25 @@ export type University = {
  */
 const MERGED = new Set(merges.merges.map((m) => m.from));
 
-const ALL: University[] = (publishable as University[]).filter(
+const LISTED = (publishable as (Omit<University, "studyAdvice"> & { tuitionNote: string | null })[]).filter(
   (u) => u.publishable !== false && !MERGED.has(u.slug),
 );
+
+/**
+ * RR-STUDY-FEES · THE OLD FEE TEXT STOPS HERE. tuitionNote was one free sentence per country with no source, year or
+ * read date (1,137 with a money figure). It leaves the row before any page sees it, so no page can show it by mistake.
+ */
+const ALL: University[] = LISTED.map(({ tuitionNote, ...u }) => ({
+  ...u,
+  studyAdvice: adviceOnly(tuitionNote),
+  studentNotes: withoutFeeFigures(u.studentNotes),
+}));
+
+const OLD_TUITION_LINE = new Set(LISTED.filter((u) => u.tuitionNote).map((u) => u.id));
+export const hadOldTuitionLine = (id: string): boolean => OLD_TUITION_LINE.has(id);
+
+const BY_ID = new Map(ALL.map((u) => [u.id, u]));
+export const getUniversityById = (id: string): University | undefined => BY_ID.get(id);
 
 export type CountryEntry = {
   slug: string;
