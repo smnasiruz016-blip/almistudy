@@ -15,6 +15,8 @@ import {
   StudyMasterShamool,
   type StudyFaqItem,
 } from "@/components/study-master";
+import { Fees } from "@/components/Fees";
+import { feesOf, type PublicFee } from "@/lib/fees/current";
 import * as StaticIndex from "@/lib/static-index";
 import { universityTitle, universityDescription, universityHeading } from "@/lib/university-title";
 
@@ -23,6 +25,10 @@ import { universityTitle, universityDescription, universityHeading } from "@/lib
 // next hit); a timed TTL only produced byte-identical daily ISR re-writes (cost).
 export const revalidate = false;
 export const dynamicParams = false;
+// Static even while it reads the fee store: only the daily fee check renders a page again (revalidatePath).
+export const dynamic = "force-static";
+// ...and never an old copy of the store: without this, a build may reuse the answer of an earlier build.
+export const fetchCache = "force-no-store";
 
 // Prebuilt: every verified university (3,197). Anything else 404s.
 export function generateStaticParams() {
@@ -74,7 +80,7 @@ function Intro({ u, canonicalSubjects }: { u: University; canonicalSubjects: Ret
   );
 }
 
-function QuickFacts({ u }: { u: University }) {
+function QuickFacts({ u, fees }: { u: University; fees: PublicFee[] | undefined }) {
   return (
     <dl className="text-sm text-zinc-700 dark:text-zinc-300 grid grid-cols-1 sm:grid-cols-[max-content_1fr] gap-x-4 gap-y-2 mb-6">
       <dt className="text-xs uppercase tracking-wide text-zinc-500 sm:pt-0.5">Country</dt>
@@ -93,6 +99,10 @@ function QuickFacts({ u }: { u: University }) {
           <dd>{u.primaryLanguage}</dd>
         </>
       ) : null}
+      <dt className="text-xs uppercase tracking-wide text-zinc-500 sm:pt-0.5">Tuition</dt>
+      <dd>
+        <Fees fees={fees} website={u.officialWebsite} />
+      </dd>
       {u.accreditationBody ? (
         <>
           <dt className="text-xs uppercase tracking-wide text-zinc-500 sm:pt-0.5">Accreditation</dt>
@@ -306,6 +316,7 @@ export default async function UniversityPage({
   if (!u) notFound();
 
   const canonical = getCanonicalSubjects(u);
+  const fees = (await feesOf([u])).get(u.id);
 
   return (
     <main className="flex flex-col flex-1 px-6 py-10 sm:py-14">
@@ -338,7 +349,7 @@ export default async function UniversityPage({
 
         <StudyMasterHook localizedSuffix={` at ${u.name}`} />
 
-        <QuickFacts u={u} />
+        <QuickFacts u={u} fees={fees} />
         <CanonicalSubjects u={u} />
         <RawSubjects u={u} />
 
