@@ -4,5 +4,41 @@
     "to": "/universities/france",
     "id": "UNI_2011",
     "reason": "Université de Lyon is a ComUE (federation), not a degree-awarding university"
+  },
+  {
+    "from": "alhosn-university",
+    "to": "/universities/united-arab-emirates",
+    "id": "UNI_1649",
+    "reason": "ALHOSN University is closed: the UAE accreditation commission (caa.ae) shows \"LICENSURE REVOKED\""
+  },
+  {
+    "from": "university-college-london-qatar",
+    "to": "/universities/qatar",
+    "id": "UNI_1359",
+    "reason": "UCL Qatar closed at the end of 2020 (ucl.ac.uk)"
+  },
+  {
+    "from": "qatar-foundation",
+    "to": "/universities/qatar",
+    "id": "UNI_1355",
+    "reason": "Qatar Foundation is a foundation that hosts universities; it is not one"
+  },
+  {
+    "from": "sidra-medical-and-research-center",
+    "to": "/universities/qatar",
+    "id": "UNI_1354",
+    "reason": "Sidra Medicine is a hospital, not a degree-awarding university"
+  },
+  {
+    "from": "qatar-leadership-academy",
+    "to": "/universities/qatar",
+    "id": "UNI_1357",
+    "reason": "Qatar Leadership Academy is a school, not a university"
+  },
+  {
+    "from": "qatar-international-college-for-aviation-sciences",
+    "to": "/universities/qatar",
+    "id": "UNI_1360",
+    "reason": "no trace of a college with this name on 25 Dec 2026; its website does not open"
   }
 ]

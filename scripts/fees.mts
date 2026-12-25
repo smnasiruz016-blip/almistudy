@@ -76,7 +76,9 @@ if (mode === "add" && input) {
 } else if (mode === "import" && input) {
   const only = process.argv.slice(5);
   const entries = read(input, only);
-  const find = matcher([...unis.values()].filter((u) => (u as { publishable?: boolean }).publishable !== false));
+  // only cards a visitor can see: a merged duplicate made the kept card "two universities with this name" (NYU Abu Dhabi, VCUarts)
+  const merged = new Set((JSON.parse(readFileSync(join(ROOT, "lib", "university-merges.json"), "utf8")).merges as { fromId: string }[]).map((m) => m.fromId));
+  const find = matcher([...unis.values()].filter((u) => (u as { publishable?: boolean }).publishable !== false && !merged.has(u.id)));
   const table: Record<string, Record<string, number>> = {};
   const count = (country: string, what: string, n = 1) => { const t = (table[country] ??= { entries: 0, verified: 0, matched: 0, shown: 0, linkOnly: 0, unmatched: 0, rows: 0, rowsShown: 0 }); t[what] += n; };
   const unmatched: string[] = [], twice: string[] = [], seen = new Map<string, string>();
