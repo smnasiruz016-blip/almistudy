@@ -237,6 +237,8 @@ const REFUSED: { site: string; amount: number; why: string }[] = [
   { site: "fjnu.edu.cn", amount: 15000, why: "the only year on the page belongs to the scholarship notices" },
   { site: "fjnu.edu.cn", amount: 16000, why: "the only year on the page belongs to the scholarship notices" },
   { site: "fjnu.edu.cn", amount: 19000, why: "the only year on the page belongs to the scholarship notices" },
+  { site: "unideb.hu", amount: 8000, why: "the amount on the page belongs to a law course" },
+  { site: "bme.hu", amount: 14650, why: "the page gives two amounts for the same course" },
   { site: "unige.it", amount: 120, why: "the page gives this amount only as a minimum" },
 ];
 
@@ -253,7 +255,7 @@ export function noNeedToRead(r: Row, u: UniversityRef): string | null {
   const refused = REFUSED.find((x) => x.site === site(r.url) && x.amount === r.min);
   if (refused) return refused.why;
   if (r.oneCourse) return "the amount is an example of one course, not the fee of the university";
-  if (/application fee|报名费/i.test(`${r.level} ${r.unit}`)) return "the amount is an application fee, not tuition";
+  if (/(?:application|exam(?:ination)?|registration|processing|admission|enrol?lment)\)? fee|报名费/i.test(`${r.level} ${r.unit}`)) return "the amount is an application, exam or registration fee, not tuition";
   if (/in addition to|supplement|surcharge|on top of/i.test(r.unit)) return "the amount is only a part of the tuition";
   if (!studentTypeOf(r.studentType)) return "the line mixes student groups";
   const y = yearOf(r.year, r.country);

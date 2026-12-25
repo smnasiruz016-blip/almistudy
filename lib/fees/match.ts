@@ -12,6 +12,13 @@ export function names(full: string): Set<string> {
   return new Set([full, outside, ...inside].map(plain).filter((s) => s.length > 2));
 }
 
+/** the research files write these names shorter than our list does; a person compared each pair (25 Dec 2026) */
+const ALSO: Record<string, string> = {
+  "germany|rwth aachen": "UNI_0030", "germany|tu berlin": "UNI_0190", "germany|leuphana university luneburg": "UNI_9176", "germany|helmut schmidt university": "UNI_9159",
+  "germany|medical university lausitz": "UNI_9154", "germany|rptu kaiserslautern landau": "UNI_9189", "germany|tu braunschweig": "UNI_9169", "germany|tu ilmenau": "UNI_9204",
+  "georgia|vano sarajishvili tbilisi state conservatoire": "UNI_7779", "germany|tu dortmund": "UNI_9180", "germany|university of veterinary medicine hannover": "UNI_9173",
+};
+
 export function matcher(unis: Uni[]) {
   const byName = new Map<string, Set<Uni>>(), bySite = new Map<string, Set<Uni>>();
   const add = (m: Map<string, Set<Uni>>, k: string, u: Uni) => m.set(k, (m.get(k) ?? new Set()).add(u));
@@ -21,7 +28,9 @@ export function matcher(unis: Uni[]) {
     if (s) add(bySite, `${plain(u.country.name)}|${s}`, u);
   }
   return (country: string, name: string, websites: (string | null)[]): { uni?: Uni; how: string } => {
-    const c = plain(country);
+    const c = plain(country).replace(/^czechia$/, "czech republic");
+    const also = unis.find((u) => u.id === ALSO[`${c}|${plain(name)}`]);
+    if (also) return { uni: also, how: "name compared by hand" };
     const full = byName.get(`${c}|${plain(name)}`);
     if (full?.size === 1) return { uni: [...full][0], how: "name" };
     const hits = new Set([...names(name)].flatMap((n) => [...(byName.get(`${c}|${n}`) ?? [])]));

@@ -15,6 +15,7 @@ export const UNSAFE: { site: string; why: string }[] = [
   { site: "kaznau.kz", why: "Kazakh National Agricultural Research University: the address is now a casino site" },
   { site: "tarsu.kz", why: "Taraz Regional University (Kazakhstan): the address is now a casino site" },
   { site: "siu-sd.com", why: "Sudan International University: the address redirects to a lottery site" },
+  { site: "unmuhkupang.ac.id", why: "Universitas Muhammadiyah Kupang (Indonesia): the address leads to a web hosting company" },
   { site: "shu.lu", why: "Sacred Heart University Luxembourg: the address is for sale" },
   { site: "lsb.lu", why: "Luxembourg School of Business: the address is for sale" },
   // still the university's site, but it is hacked: "HACKED BY", or hidden links and texts for betting sites
@@ -32,6 +33,7 @@ export const UNSAFE: { site: string; why: string }[] = [
   { site: "ru.edu.zm", why: "Rusangu University (Zambia): betting content was planted on the site" },
   { site: "ucenfotec.ac.cr", why: "Universidad CENFOTEC (Costa Rica): betting content was planted on the site" },
   { site: "ust.ac.id", why: "Universitas Katolik Santo Thomas (Indonesia): betting content was planted on the site" },
+  { site: "sjuni.edu.ge", why: "Samtskhe-Javakheti State University (Georgia): betting content was planted on the site" },
   { site: "iul.edu.lb", why: "Islamic University of Lebanon: betting content was planted on the site" },
   { site: "fuwukari.edu.ng", why: "Federal University Wukari (Nigeria): betting content was planted on the site" },
   { site: "futminna.edu.ng", why: "Federal University of Technology Minna (Nigeria): betting content was planted on the site" },

@@ -14,7 +14,7 @@ export type Row = {
 };
 export type Entry = { file: string; country: string; university: string; website: string | null; verified: boolean; rows: Row[] };
 
-export const FILES = ["wave2_sweden_finland", "wave2_canada", "wave2_uk", "wave2_ie_fr_de", "wave3_us", "wave3_mx_bg_v2", "wave3_au_nz", "wave3_nl_be", "wave4_at_ch", "wave4_it_es", "wave5_by_pl", "wave5_my_tr_cn", "wave6_jp_kr", "wave7_cn"];
+export const FILES = ["wave2_sweden_finland", "wave2_canada", "wave2_uk", "wave2_ie_fr_de", "wave3_us", "wave3_mx_bg_v2", "wave3_au_nz", "wave3_nl_be", "wave4_at_ch", "wave4_it_es", "wave5_by_pl", "wave5_my_tr_cn", "wave6_jp_kr", "wave7_cn", "wave8_hu_cz_ro_ge_cy"];
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- ten research files, no common shape */
 const str = (...v: any[]) => String(v.find((x) => x !== null && x !== undefined && x !== "") ?? "").trim();
