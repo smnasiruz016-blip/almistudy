@@ -1,8 +1,9 @@
 // THE FEE STEP OF ADDING A UNIVERSITY. Reads the official pages, writes lib/fees/records.json (the repo, never production).
 //
 //   npm run fees -- add scripts/data/fees/iceland.json    check every fee in the file on its live page, then store it
-//   npm run fees -- import <folder> [report.json]         the research files of _handoffs: find each verified row on its
-//                                                         live page, then the same check as "add"
+//   npm run fees -- import <folder> [report.json] [files]  the research files of _handoffs: find each verified row on its
+//                                                         live page, then the same check as "add". With file names
+//                                                         (wave9_ru_kz_kg_uz ...) the fees of all other files stay
 //   npm run fees -- dry-run                               re-read every stored fee; writes nothing
 //
 // A candidate is a FeeRecord without id, readDate, status and reason, plus "key". A fee whose words and figure are on
@@ -73,7 +74,8 @@ if (mode === "add" && input) {
   for (const f of added) console.log(`${f.status.padEnd(13)} ${unis.get(f.universityId)!.name} · ${f.label}${f.reason ? ` · ${f.reason}` : ` · ${f.currency} ${f.amount}${f.amountMax ? `-${f.amountMax}` : ""} · ${f.academicYear}`}`);
   console.log(`\n${added.filter((f) => f.status === "VERIFIED").length} verified, ${added.filter((f) => f.status !== "VERIFIED").length} need a recheck`);
 } else if (mode === "import" && input) {
-  const entries = read(input);
+  const only = process.argv.slice(5);
+  const entries = read(input, only);
   const find = matcher([...unis.values()].filter((u) => (u as { publishable?: boolean }).publishable !== false));
   const table: Record<string, Record<string, number>> = {};
   const count = (country: string, what: string, n = 1) => { const t = (table[country] ??= { entries: 0, verified: 0, matched: 0, shown: 0, linkOnly: 0, unmatched: 0, rows: 0, rowsShown: 0 }); t[what] += n; };
@@ -132,7 +134,7 @@ if (mode === "add" && input) {
     added.push(...good, ...(good.length || !own.length ? links.values() : []));
   }
   const touched = new Set(added.map((f) => f.universityId));
-  const drop = new Set(file.fees.filter((f) => /:r\d+(-\d)?$/.test(f.id) || touched.has(f.universityId)).map((f) => f.id));
+  const drop = new Set(file.fees.filter((f) => (!only.length && /:r\d+(-\d)?$/.test(f.id)) || touched.has(f.universityId)).map((f) => f.id));
   store(added, drop);
   console.table(table);
   for (const [c, r] of Object.entries(reasons)) console.log(`${c}: ${Object.entries(r).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n}× ${k}`).join("; ")}`);

@@ -5,7 +5,7 @@
  */
 import { figuresIn, isOfficial, namesCurrency, namesYear, normalise, ruleSource, site, yearEnd, type FeeRecord, type StudentType, type UniversityRef } from "./core";
 import type { Row } from "./research";
-import { listedUnsafe } from "./safety";
+import { listedUnsafe, noNumber } from "./safety";
 
 export type Candidate = Omit<FeeRecord, "id" | "readDate" | "status" | "reason"> & { key: string; reason?: string };
 type Unit = NonNullable<FeeRecord["unit"]>;
@@ -17,6 +17,8 @@ const REACH = 240; // the lowest and the highest fee must stand this close toget
 export function studentTypeOf(s: string): StudentType | null {
   const t = s.toLowerCase();
   if (/\d/.test(t.replace(/§\s?\d+/g, "").replace(/f-?1|j-?1/g, ""))) return null; // several groups with several amounts in one line
+  if (/^russian and foreign/.test(t)) return "all";
+  if (/^general\b/.test(t)) return null; // the page does not say that foreign students pay this too
   if (/\bnon-?\s?(eu|eea|resident)|international|out-of-state|nonresident|foreign|overseas|third-country|abroad/.test(t)) return /\band eu\b|eu and non-eu|resident,|spanish/.test(t) ? "all" : "international";
   if (/\beu\b|\beea\b/.test(t)) return "eu";
   if (/^home|domestic|^swiss|in-state|^resident/.test(t)) return "domestic";
@@ -42,7 +44,7 @@ const UNIT: [Unit, RegExp][] = [
   ["per month", /\b(?:per|a|each) month\b|monthly|\/ ?month\b/],
   ["per credit", /\b(?:per|each|a) (?:ects|semester|quarter|sem\.?)?[ -]?(?:credits?|cr\.?|units?|hours?|points?|cats)\b(?: hour)?|\/ ?(?:credit|unit|ects|cr\b)|per uoc|credit hour (?:rate|tuition)/],
   ["whole course", /\b(?:total|full|whole|entire)[- ](?:programme|program|course|degree)|\b(?:per|for the (?:whole |entire |full )?) ?(?:programme|program|course)\b|programme total|total (?:tuition|fee|cost) (?:for|of) the/],
-  ["per year", /每学年|每年|\/ ?学年|\/ ?年(?!级)|(?:в|за) (?:учебный )?год(?![а-я])|za rok\b|rocznie|\b(?:per|a|each|every) (?:academic |study |full )?(?:year|annum)\b|annual(?:ly)?|yearly|\bp\.? ?a\.?(?= |$)|\/ ?(?:academic )?(?:year|yr)\b|per academic year/],
+  ["per year", /每学年|每年|\/ ?学年|\/ ?年(?!级)|(?:в|за) (?:учебный )?год(?![а-я])|\(учебный год\)|za rok\b|rocznie|\b(?:per|a|each|every) (?:academic |study |full )?(?:year|annum)\b|annual(?:ly)?|yearly|\bp\.? ?a\.?(?= |$)|\/ ?(?:academic )?(?:year|yr)\b|per academic year/],
 ];
 /** words that mean a year only when the research file says "per year" as well */
 const YEAR_TOO = /academic year|cost of attendance|fall (?:and|&|\/|\+) spring|full[- ]year|two semesters/gi;
@@ -80,7 +82,7 @@ const GROUP = new RegExp(
 const YEARISH = /(?<!\d)20\d\d\s*(?:[-/–—]|to )\s*(?:20)?\d\d(?!\d)/g;
 /** a single year counts only as the year of an intake or an academic year, not as a deadline ("April 30, 2026", "2026 年 5 月") */
 const INTAKE = /(?<!\d)(20\d\d)(?!\d)(?! ?年 ?\d{1,2} ?月)(?=.{0,24}?(?:academic|intake|entry|enrol|admission|tuition|fees?\b|session|prospectus|招生|入学|学年|级|本科|秋季|春季|international|undergraduate))|(?<=(?:academic year|intake|entry|enrolment|enrollment|admissions?|tuition fees|fees|fall|autumn|session|registration)(?: (?:for|in|of|year|the))* )(20\d\d)(?!\d)/gi;
-const LEVELISH = new RegExp("(?<ug>本科|undergraduate|bachelor|\\bba\\b|\\bbsc\\b)|(?<pg>硕士|博士|研究生|postgraduate|master'?s|(?<!under)\\bgraduate (?:tuition|student|program|fee|rate)|\\bmsc\\b|\\bmba\\b|doctora|\\bphd\\b)", "gi"); // a string: the compile target refuses named groups in a literal
+const LEVELISH = new RegExp("(?<ug>本科|бакалавр|специалитет|undergraduate|bachelor|\\bba\\b|\\bbsc\\b)|(?<pg>硕士|博士|研究生|магистр|ординатур|аспирант|postgraduate|master'?s|(?<!under)\\bgraduate (?:tuition|student|program|fee|rate)|\\bmsc\\b|\\bmba\\b|doctora|\\bphd\\b)", "gi"); // a string: the compile target refuses named groups in a literal
 const NUMBER = /(?<![\d.,])(\d{1,3}(?:[.,' \u00a0]\d{3})+|\d+)(?:[.,](\d{2}))?(?!\d)/g;
 
 const lastBefore = (t: string, re: RegExp, end: number, reach: number) => {
@@ -173,7 +175,7 @@ export function prove(pageText: string, w: { min: number; max: number; currency:
     if (!yearHit) { no(1); continue; }
     const whole = "whole" in yearHit ? (yearHit.whole as number[]) : [yearHit.at, yearHit.at + yearHit.text.length];
     let year = around(t, Math.max(0, whole[0] - 24), whole[1] + 12);
-    if (!namesCurrency(`${figure} ${year}`, w.currency)) year = around(t, Math.max(0, yearHit.at - 60), yearHit.at + yearHit.text.length + 90);
+    if (!namesCurrency(`${figure} ${year}`, w.currency)) year = around(t, Math.max(0, yearHit.at - 60), yearHit.at + yearHit.text.length + 130);
     if (!namesCurrency(`${figure} ${year}`, w.currency)) { no(0); continue; }
 
     // the nearest student group must be the claimed one
@@ -247,6 +249,7 @@ export function noNeedToRead(r: Row, u: UniversityRef): string | null {
   const rule = r.url ? ruleSource(r.url, u) : undefined;
   if (listedUnsafe(r.url)) return "the fee page is hacked or leads to a betting site";
   if (!r.url || !isOfficial(r.url, u)) return "the amount was read on a site that is not the university's own";
+  if (noNumber(r.url)) return noNumber(r.url);
   if (r.scope !== "university" && !rule && /national|regional/.test(r.scope) && !isOfficial(r.url, u)) return "the national rule was not read on an official site";
   if (/\.pdf(\?|#|$)/i.test(r.url)) return "the amounts are only in a PDF, which the checker cannot read";
   if (r.min === null || r.max === null && r.min === null || !/^[A-Z]{3}$/.test(r.currency ?? "")) return "the research has no single amount";
@@ -254,6 +257,8 @@ export function noNeedToRead(r: Row, u: UniversityRef): string | null {
   if (/\bestimated?\b/i.test(r.unit)) return "the page gives only an estimate";
   const refused = REFUSED.find((x) => x.site === site(r.url) && x.amount === r.min);
   if (refused) return refused.why;
+  if (/\bvaries\b|\bfirst year\b|\b(?:2nd|3rd|4th) yr\b|yrs 1-2|by study year/i.test(r.unit)) return "the fee changes with the year of study";
+  if (/\bcis\b|far abroad|visa|central-asian|azerbaijan|neighbours/i.test(r.studentType)) return "the page has different fees for different countries";
   if (r.oneCourse) return "the amount is an example of one course, not the fee of the university";
   if (/(?:application|exam(?:ination)?|registration|processing|admission|enrol?lment)\)? fee|报名费/i.test(`${r.level} ${r.unit}`)) return "the amount is an application, exam or registration fee, not tuition";
   if (/in addition to|supplement|surcharge|on top of/i.test(r.unit)) return "the amount is only a part of the tuition";
