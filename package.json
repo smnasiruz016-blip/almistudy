@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/uniqueness-gate.mjs && node scripts/rr495-claims-gate.mjs && node scripts/rr495-claims-gate.mjs --red && tsx scripts/rr451-data-gate.mts && tsx scripts/rr453-data-gate.mts && tsx scripts/rr457-data-gate.mts && tsx scripts/rr468-data-gate.mts && tsx scripts/isr-cost-gate.mts && tsx scripts/sitemap-prebuild-gate.mts && tsx scripts/rr493-visibility-gate.mts && tsx scripts/fees-gate.mts && next build",
+    "build": "node scripts/uniqueness-gate.mjs && node scripts/rr495-claims-gate.mjs && node scripts/rr495-claims-gate.mjs --red && tsx scripts/rr451-data-gate.mts && tsx scripts/rr453-data-gate.mts && tsx scripts/rr457-data-gate.mts && tsx scripts/rr468-data-gate.mts && tsx scripts/isr-cost-gate.mts && tsx scripts/sitemap-prebuild-gate.mts && tsx scripts/rr493-visibility-gate.mts && tsx scripts/fees-gate.mts && tsx scripts/fees-db.mts && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -17,18 +17,20 @@
     "gate:rr457": "tsx scripts/rr457-data-gate.mts",
     "gate:rr468": "tsx scripts/rr468-data-gate.mts",
     "gate:rr495": "node scripts/rr495-claims-gate.mjs && node scripts/rr495-claims-gate.mjs --red",
-    "gate:rr493": "tsx scripts/rr493-visibility-gate.mts"
+    "gate:rr493": "tsx scripts/rr493-visibility-gate.mts",
+    "test:fees-db": "tsx scripts/fees-db-test.mts"
   },
   "dependencies": {
     "@smnasiruz016-blip/almi-data": "^0.4.0",
-    "@vercel/blob": "^3.0.1",
     "next": "16.2.6",
+    "pg": "^8.23.1",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

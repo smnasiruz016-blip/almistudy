@@ -17,6 +17,7 @@ import {
 } from "@/components/study-master";
 import { Fees } from "@/components/Fees";
 import { feesOf, type PublicFee } from "@/lib/fees/current";
+import { closeHackedSite } from "@/lib/fees/safety";
 import * as StaticIndex from "@/lib/static-index";
 import { universityTitle, universityDescription, universityHeading } from "@/lib/university-title";
 
@@ -25,10 +26,8 @@ import { universityTitle, universityDescription, universityHeading } from "@/lib
 // next hit); a timed TTL only produced byte-identical daily ISR re-writes (cost).
 export const revalidate = false;
 export const dynamicParams = false;
-// Static even while it reads the fee store: only the daily fee check renders a page again (revalidatePath).
+// Static even while it reads the fee database: only the daily fee check renders a page again (revalidatePath).
 export const dynamic = "force-static";
-// ...and never an old copy of the store: without this, a build may reuse the answer of an earlier build.
-export const fetchCache = "force-no-store";
 
 // Prebuilt: every verified university (3,197). Anything else 404s.
 export function generateStaticParams() {
@@ -312,11 +311,12 @@ export default async function UniversityPage({
   params: Promise<Params>;
 }) {
   const { slug } = await params;
-  const u = getUniversityBySlug(slug);
-  if (!u) notFound();
+  const listed = getUniversityBySlug(slug);
+  if (!listed) notFound();
 
-  const canonical = getCanonicalSubjects(u);
-  const fees = (await feesOf([u])).get(u.id);
+  const canonical = getCanonicalSubjects(listed);
+  const fees = (await feesOf([listed])).get(listed.id);
+  const u = closeHackedSite(listed, fees);
 
   return (
     <main className="flex flex-col flex-1 px-6 py-10 sm:py-14">
