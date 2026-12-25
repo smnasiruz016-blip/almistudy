@@ -8,6 +8,7 @@ import {
 } from "@/lib/page-relations";
 import { Fees } from "@/components/Fees";
 import { feesOf } from "@/lib/fees/current";
+import { closeHackedSite } from "@/lib/fees/safety";
 import {
   StudyMasterHook,
   StudyMasterAntiAgent,
@@ -30,10 +31,8 @@ export function generateStaticParams() {
 // render or ISR write.
 export const dynamicParams = false;
 export const revalidate = false;
-// Static even while it reads the fee store: only the daily fee check renders a page again (revalidatePath).
+// Static even while it reads the fee database: only the daily fee check renders a page again (revalidatePath).
 export const dynamic = "force-static";
-// ...and never an old copy of the store: without this, a build may reuse the answer of an earlier build.
-export const fetchCache = "force-no-store";
 
 export async function generateMetadata({
   params
@@ -74,8 +73,9 @@ export default async function CountryPage({
   const country = getCountryBySlug(slug);
   if (!country) notFound();
 
-  const unis = getUniversitiesByCountrySlug(slug);
-  const fees = await feesOf(unis);
+  const listed = getUniversitiesByCountrySlug(slug);
+  const fees = await feesOf(listed);
+  const unis = listed.map((u) => closeHackedSite(u, fees.get(u.id)));
 
   // Real aggregates derived only from the verified set — no fabricated numbers.
   const splitList = (v: string | null) =>

@@ -2,6 +2,7 @@ import publishable from "@/lib/universities-publishable.json";
 import merges from "@/lib/university-merges.json";
 import { getCanonicalSubjects, type SubjectSlug } from "./subject-mapper";
 import { adviceOnly, withoutFeeFigures } from "./fees/core";
+import { closeLinks, listedUnsafe } from "./fees/safety";
 
 export type University = {
   id: string;
@@ -87,9 +88,11 @@ const LISTED = (publishable as (Omit<University, "studyAdvice"> & { tuitionNote:
  * read date (1,137 with a money figure). It leaves the row before any page sees it, so no page can show it by mistake.
  */
 const ALL: University[] = LISTED.map(({ tuitionNote, ...u }) => ({
-  ...u,
+  ...closeLinks(u, (url) => listedUnsafe(url) !== null), // hacked or taken over: no link leaves the server
+  source: { ...u.source, url: listedUnsafe(u.source?.url) ? null : u.source?.url ?? null },
   studyAdvice: adviceOnly(tuitionNote),
   studentNotes: withoutFeeFigures(u.studentNotes),
+  englishTestNote: withoutFeeFigures(u.englishTestNote),
 }));
 
 const OLD_TUITION_LINE = new Set(LISTED.filter((u) => u.tuitionNote).map((u) => u.id));

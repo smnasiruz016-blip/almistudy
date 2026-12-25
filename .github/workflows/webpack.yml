@@ -14,6 +14,16 @@ jobs:
       matrix:
         node-version: [22.x, 24.x]
 
+    # RR-STUDY-FEES: an empty database that lives only for this job; the fee tests never see the real one
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: fees_test
+        ports: [ "5432:5432" ]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+
     steps:
     - uses: actions/checkout@v4
 
@@ -27,6 +37,7 @@ jobs:
       # (every run failed with 401). The owner stores a read-only packages token as the repo secret ALMI_DATA_TOKEN.
       env:
         NODE_AUTH_TOKEN: ${{ secrets.ALMI_DATA_TOKEN }}
+        FEES_TEST_DB: postgres://postgres@127.0.0.1:5432/fees_test
       run: |
         npm install
         # RR-451: the template's "npx webpack" step (this is a Next.js app; it stopped at an install prompt and failed
@@ -41,4 +52,5 @@ jobs:
         npx tsx scripts/rr493-visibility-gate.mts
         npx tsx scripts/fees-gate.mts
         npx tsx scripts/fees-gate.mts --red
+        npx tsx scripts/fees-db-test.mts
         npx tsc --noEmit

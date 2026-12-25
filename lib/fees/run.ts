@@ -49,7 +49,8 @@ export async function runCheck(opts: {
           const s = nextState(f, old[f.id], u, page, today);
           next[f.id] = s;
           if (s.status !== before) changed++;
-          refresh.add(f.universityId); // the "checked" date moved, or the number must go
+          // the "checked" date moved, or the number must go; a link without a number changes only when it becomes unsafe or safe again
+          if (f.quotes || s.danger?.reason !== old[f.id]?.danger?.reason) refresh.add(f.universityId);
           results.push({ id: f.id, url: job.url, status: s.status, ...(s.reason ? { reason: s.reason } : {}) });
         }
       }
@@ -72,6 +73,7 @@ export async function runCheck(opts: {
     at: now.toISOString(), dry, pages: jobs.length, fees: results.length,
     verified: results.filter((r) => r.status === "VERIFIED").length,
     needsRecheck: results.filter((r) => r.status !== "VERIFIED").length, changed,
+    unsafe: Object.values(next).filter((s) => s.danger).length,
   };
   const state: StateFile = { version: 1, updatedAt: now.toISOString(), runs: [...(opts.state?.runs ?? []), summary].slice(-30), fees: next };
   return { summary, state, refresh: [...refresh], results };

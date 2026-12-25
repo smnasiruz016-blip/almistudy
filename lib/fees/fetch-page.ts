@@ -12,11 +12,11 @@ export async function fetchPage(url: string): Promise<Page> {
       signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: { "user-agent": "AlmiStudyFeeCheck/1.0 (+https://almistudy.almiworld.com)", accept: "text/html" },
     });
-    if (!res.ok) return { ok: false, reason: `the page answered ${res.status}` };
+    if (!res.ok) return { ok: false, reason: `the page answered ${res.status}`, finalUrl: res.url || url };
     const type = res.headers.get("content-type") ?? "";
-    if (!/html|text\/plain/i.test(type)) return { ok: false, reason: `the page is not text (${type.split(";")[0] || "no type"}), so the checker cannot read it` };
+    if (!/html|text\/plain/i.test(type)) return { ok: false, reason: `the page is not text (${type.split(";")[0] || "no type"}), so the checker cannot read it`, finalUrl: res.url || url };
     const bytes = await res.arrayBuffer();
-    if (bytes.byteLength > MAX_BYTES) return { ok: false, reason: "the page is too large to read" };
+    if (bytes.byteLength > MAX_BYTES) return { ok: false, reason: "the page is too large to read", finalUrl: res.url || url };
     let html: string;
     try {
       html = new TextDecoder(type.match(/charset=["']?([\w-]+)/i)?.[1] ?? "utf-8").decode(bytes);

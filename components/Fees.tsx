@@ -23,6 +23,7 @@ function Fee({ fee, website }: { fee: FeeRecord; website: string | null }) {
       <div>
         <p>
           <strong className="font-semibold">{money(fee)}</strong> · {fee.label} · {fee.studentLabel}
+          {fee.scope && <span className="text-zinc-600 dark:text-zinc-400"> · {fee.scope} rule, not set by the university</span>}
         </p>
         <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
           <a href={fee.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className={link}>Official source</a>
@@ -35,6 +36,7 @@ function Fee({ fee, website }: { fee: FeeRecord; website: string | null }) {
 
 /** Where a visitor should look when we cannot show the number: the fee page if it still opens, else the home page. */
 function linkFor(p: PublicFee, website: string | null) {
+  if (p.fee.danger) return p.fee.sourceUrl === website ? null : website; // the link leads away or is hacked
   const dead = /^the page (answered|did not|could not)|not official/.test(p.hidden ?? "");
   return dead ? website : p.fee.sourceUrl;
 }

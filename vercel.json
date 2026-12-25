@@ -1,4 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [{ "path": "/api/cron/fees", "schedule": "20 3 * * *" }]
+  "git": {
+    "deploymentEnabled": {
+      "rr-study-fees-neon": false
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/fees",
+      "schedule": "20 3 * * *"
+    }
+  ]
 }
