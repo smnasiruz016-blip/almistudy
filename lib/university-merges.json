@@ -987,6 +987,62 @@
       "fromId": "UNI_1166",
       "toId": "UNI_1157",
       "why": "beta-g 9 Nov: a faculty of Osh State University (same website oshsu.kg), sent to its parent university's page"
+    },
+    {
+      "from": "international-it-university",
+      "to": "international-information-technology-university",
+      "fromId": "UNI_1132",
+      "toId": "UNI_6694",
+      "why": "25 Dec 2026: same official website (iitu.edu.kz) and city; the kept card has the name the university uses there"
+    },
+    {
+      "from": "kazakh-agricultural-university",
+      "to": "kazakh-national-agrarian-research-university",
+      "fromId": "UNI_1134",
+      "toId": "UNI_6671",
+      "why": "25 Dec 2026: same university and city (Almaty); the hidden card's website is now a casino site, the kept card has the university's current name"
+    },
+    {
+      "from": "kazakh-agro-technical-university",
+      "to": "seifullin-kazakh-agrotechnical-research-university",
+      "fromId": "UNI_1127",
+      "toId": "UNI_6677",
+      "why": "25 Dec 2026: same official website (kazatu.edu.kz) and city; the kept card has the name the university uses there"
+    },
+    {
+      "from": "kazakh-humanities-law-university",
+      "to": "maksut-narikbaev-university",
+      "fromId": "UNI_1155",
+      "toId": "UNI_6695",
+      "why": "25 Dec 2026: same official website (mnu.kz) and city; the hidden card has the former name and calls a private university public"
+    },
+    {
+      "from": "al-baytursynov-kostanay-university",
+      "to": "baitursynuly-kostanay-regional-university",
+      "fromId": "UNI_1142",
+      "toId": "UNI_6683",
+      "why": "25 Dec 2026: same official website (ksu.edu.kz) and city; the kept card has the name the university uses there"
+    },
+    {
+      "from": "international-ataturk-alatoo-university",
+      "to": "ala-too-international-university",
+      "fromId": "UNI_1174",
+      "toId": "UNI_7232",
+      "why": "25 Dec 2026: the same university under its former name; iaau.edu.kg does not open, the kept card has alatoo.edu.kg"
+    },
+    {
+      "from": "hail-university",
+      "to": "university-of-hail",
+      "fromId": "UNI_1371",
+      "toId": "UNI_5491",
+      "why": "25 Dec 2026: same official website (uoh.edu.sa) and city; the kept card has the name the university uses there"
+    },
+    {
+      "from": "dubai-medical-college-for-girls",
+      "to": "dubai-medical-college",
+      "fromId": "UNI_5518",
+      "toId": "UNI_1648",
+      "why": "25 Dec 2026: same name and city (Dubai); the hidden card has no website"
     }
   ],
   "_decisions": "beta-g 9 Nov: the Swat pair (Mingora / Swat, different cities) is kept as two campuses, the city in each title. Madan Bhandari (Hetauda / Chitlang) and EAUR (Kigali / Nyagatare) kept as separate campuses: one row of each pair has no official website, so the same website is not shown."

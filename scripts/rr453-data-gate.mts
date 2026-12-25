@@ -13,6 +13,9 @@
 //                Culture, Sports and Tourism; Sungkyunkwan on skku.edu; AMS and Vlerick never "Research university";
 //                Toulouse a university, not a federation; Franche-Comté → Université Marie et Louis Pasteur with a 308;
 //                the Université de Lyon ComUE unlisted and its URL sent to the France page (served by next.config.ts)
+//   E6 HIDDEN    (25 Dec 2026, owner) a duplicate card is merged into the kept one, a closed or non-university card is unlisted:
+//                the row stays in the data, the kept card is listed in the same country, no chain of redirects, and none
+//                of the cards hidden that day comes back
 //
 //   npx tsx scripts/rr453-data-gate.mts            → GREEN or RED with the rule that failed
 //   npx tsx scripts/rr453-data-gate.mts --red=all  → each injected fault must turn the gate RED by its own rule
@@ -27,13 +30,21 @@ type Row = {
   officialWebsite?: string | null; source?: { title?: string };
 };
 type Redirect = { from: string; to: string; id: string };
-type World = { rows: Row[]; redirects: Redirect[]; unlisted: Redirect[]; nextConfig: string };
+type Merge = { from: string; to: string; fromId: string; toId: string };
+type World = { rows: Row[]; redirects: Redirect[]; unlisted: Redirect[]; merges: Merge[]; nextConfig: string };
 const load = (): World => ({
   rows: JSON.parse(readFileSync(join(ROOT, "lib", "universities-publishable.json"), "utf8")),
   redirects: JSON.parse(readFileSync(join(ROOT, "lib", "slug-redirects.json"), "utf8")),
   unlisted: JSON.parse(readFileSync(join(ROOT, "lib", "unlisted-redirects.json"), "utf8")),
+  merges: JSON.parse(readFileSync(join(ROOT, "lib", "university-merges.json"), "utf8")).merges,
   nextConfig: readFileSync(join(ROOT, "next.config.ts"), "utf8"),
 });
+// hidden on 25 Dec 2026 (owner): the duplicate → the card that stays; and the cards that are closed or not a university
+const MERGED_25DEC: Record<string, string> = {
+  UNI_1132: "UNI_6694", UNI_1134: "UNI_6671", UNI_1127: "UNI_6677", UNI_1155: "UNI_6695", UNI_1142: "UNI_6683",
+  UNI_1174: "UNI_7232", UNI_1371: "UNI_5491", UNI_5518: "UNI_1648", UNI_5512: "UNI_1635", UNI_6479: "UNI_1348",
+};
+const UNLISTED_25DEC = ["UNI_1649", "UNI_1359", "UNI_1355", "UNI_1354", "UNI_1357", "UNI_1360"];
 const isNew = (r: Row) => r.source?.title?.includes("official registry batch RR-453") === true;
 const EXPECTED = 721; // 737 offered: 14 held back, 2 dropped
 const COUNTRY: Record<string, [string, string]> = {
@@ -113,6 +124,20 @@ function check(w: World): [string, string][] {
     if (!/^\/universities\/[a-z-]+$/.test(u.to)) bad.push(["E5", `unlisted redirect ${u.from} → ${u.to} is not a country page`]);
   }
   if (!/import unlistedRedirects from "\.\/lib\/unlisted-redirects\.json"/.test(w.nextConfig) || !/\.\.\.unlistedRedirects\.map\(/.test(w.nextConfig)) bad.push(["E5", "next.config.ts does not serve lib/unlisted-redirects.json"]);
+  const rowOf = new Map(w.rows.map((r) => [r.id, r]));
+  const gone = new Set([...w.merges.map((m) => m.from), ...w.unlisted.map((u) => u.from), ...w.redirects.map((r) => r.from)]);
+  for (const m of w.merges) {
+    const f = rowOf.get(m.fromId), t = rowOf.get(m.toId);
+    if (!f || f.slug !== m.from) bad.push(["E6", `merged ${m.from}: its row ${m.fromId} must stay in the data with that slug`]);
+    if (!t || t.slug !== m.to || t.publishable === false) bad.push(["E6", `merged ${m.from} → ${m.to}: the kept card ${m.toId} is not listed`]);
+    if (f && t && f.country.slug !== t.country.slug) bad.push(["E6", `merged ${m.from} → ${m.to}: two different countries`]);
+    if (gone.has(m.to)) bad.push(["E6", `merged ${m.from} → ${m.to}: the kept card is itself sent on (a chain)`]);
+  }
+  for (const [f, t] of Object.entries(MERGED_25DEC)) if (!w.merges.some((m) => m.fromId === f && m.toId === t)) bad.push(["E6", `${f} is a duplicate of ${t} and must stay merged into it`]);
+  for (const id of UNLISTED_25DEC) {
+    const r = rowOf.get(id), u = w.unlisted.find((x) => x.id === id);
+    if (!r || r.publishable !== false || u?.to !== `/universities/${r.country.slug}`) bad.push(["E6", `${id} is closed or not a university: unlisted, its URL sent to its country page`]);
+  }
   return bad;
 }
 
@@ -130,6 +155,11 @@ const FAULTS: Record<string, [string, (w: World) => void]> = {
   "karts-moe": ["E5", (w) => { w.rows.find((r) => r.id === "UNI_1437")!.categoryTags!.push("Ministry of Education + KCUE accredited"); }],
   "tmu-national": ["E5", (w) => { const r = w.rows.find((x) => x.id === "UNI_1112")!; r.accreditationBody = `${r.accreditationBody} Run by a national university corporation.`; }],
   "lyon-listed": ["E5", (w) => { w.rows.find((r) => r.id === "UNI_2011")!.publishable = true; }],
+  "alhosn-listed": ["E6", (w) => { w.rows.find((r) => r.id === "UNI_1649")!.publishable = true; }],
+  "merge-undone": ["E6", (w) => { w.merges = w.merges.filter((m) => m.fromId !== "UNI_1132"); }],
+  "merged-row-deleted": ["E6", (w) => { w.rows = w.rows.filter((r) => r.id !== "UNI_1174"); }],
+  "kept-card-hidden": ["E6", (w) => { w.rows.find((r) => r.id === "UNI_6671")!.publishable = false; }],
+  "merge-chain": ["E6", (w) => { w.merges.push({ from: "university-of-hail", to: "king-saud-university", fromId: "UNI_5491", toId: "UNI_0096" }); }],
   "unlisted-unserved": ["E5", (w) => { w.nextConfig = w.nextConfig.replace("...unlistedRedirects.map(", "...[].map("); }],
   "toulouse-subject": ["E5", (w) => { w.rows.find((r) => r.id === "UNI_2017")!.subjects = ["Federation - all subjects via constituent institutions"]; }],
   "toulouse-federation": ["E5", (w) => { w.rows.find((r) => r.id === "UNI_2017")!.name = "Université de Toulouse (Federation)"; }],
@@ -153,5 +183,5 @@ if (red) {
   const bad = check(w);
   console.log(`=== RR-453 data gate — ${w.rows.length} rows · ${w.rows.filter(isNew).length} from RR-453 · ${w.unlisted.length} unlisted redirect(s) ===`);
   if (bad.length) { for (const [r, m] of bad.slice(0, 30)) console.error(`✗ ${r}  ${m}`); console.error(`RED — ${bad.length} problem(s)`); process.exit(1); }
-  console.log("✓ E1 no repeated name or website · E2 every new row complete · E3 no banned word · E4 held-back rows unlisted · E5 corrections hold");
+  console.log("✓ E1 no repeated name or website · E2 every new row complete · E3 no banned word · E4 held-back rows unlisted · E5 corrections hold · E6 hidden cards stay hidden, kept cards listed");
 }
