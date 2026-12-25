@@ -18,7 +18,7 @@ import { candidate, noNeedToRead } from "../lib/fees/find";
 import { matcher } from "../lib/fees/match";
 import type { Row as Research } from "../lib/fees/research";
 import { PAGES_PER_RUN, runCheck } from "../lib/fees/run";
-import { closeHackedSite, danger, listedUnsafe } from "../lib/fees/safety";
+import { closeHackedSite, danger, listedUnsafe, noNumber } from "../lib/fees/safety";
 import { getAllCountries, getUniversitiesByCountrySlug } from "../lib/page-relations";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -52,6 +52,7 @@ function check(w: World): [string, string][] {
     if (!u) { bad.push(["F1", `${f.id}: no such university`]); continue; }
     if (f.status === "VERIFIED") for (const m of missing(f, u)) bad.push(["F1", `${f.id} is VERIFIED but: ${m}`]);
     else if (f.status !== "NEEDS-RECHECK" || !f.reason) bad.push(["F1", `${f.id}: not verified and no reason`]);
+    if (f.amount !== null && noNumber(f.sourceUrl)) bad.push(["F1", `${f.id} shows a number, but ${noNumber(f.sourceUrl)}`]);
     if (listedUnsafe(f.sourceUrl)) bad.push(["F5", `${f.id}: ${listedUnsafe(f.sourceUrl)}`]);
     // a link without a number may be the plain home page of the card, also where that site still has no https
     if (!isOfficial(f.sourceUrl, u) && !(f.status !== "VERIFIED" && f.sourceUrl === u.officialWebsite)) bad.push(["F1", `${f.id}: ${f.sourceUrl} is not an official site of this university`]);
@@ -146,6 +147,9 @@ async function red(): Promise<number> {
   static_("the betting site back on a card", "F5", (w) => { w.shown[0].links.push("https://www.uoipd.by/"); });
   static_("the hacked fee page as a source", "F5", (w) => { first(w).sourceUrl = "https://pums.edu.pl/admissions/medicine-program/tuition-costs-of-living/"; });
   static_("a casino domain as the website of a card", "F5", (w) => { w.shown[0].links.push("http://www.tarsu.kz/"); });
+  static_("the look-alike agent site as the website of a card", "F5", (w) => { w.shown[0].links.push("https://zarmeduniversity.com/"); });
+  static_("the webmail page back on a card", "F5", (w) => { w.shown[0].links.push("https://korkyt.kz"); });
+  static_("a number from the page with an agent's commission in it", "F1", (w) => { const f = first(w); f.universityId = "UNI_6646"; f.sourceUrl = "https://bsmi.uz/en/announcements/"; });
   static_("the cron removed", "F4", (w) => { w.crons = []; });
   static_("more pages on one site than 45 days can read", "F4", (w) => { for (let i = 0; i < 46; i++) w.fees.push({ ...first(w), id: `x${i}`, sourceUrl: `https://english.hi.is/${i}` }); });
   const longer = await shownAfter(page(HTML("24,5000")));
@@ -201,6 +205,11 @@ async function red(): Promise<number> {
   refuse("import: read on a site that is not official", line({ url: "https://www.topuniversities.com/fees" }));
   refuse("import: one course as an example", line({ oneCourse: true }));
   refuse("import: a year we inferred", line({ year: "2026-27 (inferred)" }));
+  refuse("import: the page has other fees for other countries", line({ studentType: "foreign (far abroad)" }));
+  refuse("import: a general fee that does not say foreign students pay it too", line({ studentType: "general (no separate foreign rate)" }));
+  refuse("import: the fee of the first year only", line({ unit: "first year" }));
+  const ruble = (currency: string) => line({ currency, min: 350000, max: 350000, studentType: "foreign", unit: "per year" }, "<h2>2026 – 2027 учебный год</h2><p>Стоимость обучения в год, руб. Для иностранных граждан 350 000,00</p>");
+  say("import: a Russian page in rubles is read, and is not taken as tenge", ruble("RUB").amount === 350000 && Boolean(ruble("KZT").reason), ruble("KZT").reason);
   const from = line({}, "<h2>2026/27</h2><p>Overseas students pay from £24,500 a year.</p>");
   say("import: 'from £24,500' stays 'from'", from.bound === "from", from.bound ?? from.reason);
   const credit = line({ unit: "per credit" }, "<h2>2026/27</h2><p>Overseas students pay £24,500 per credit.</p>");

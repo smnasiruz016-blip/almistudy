@@ -14,7 +14,7 @@ export type Row = {
 };
 export type Entry = { file: string; country: string; university: string; website: string | null; verified: boolean; rows: Row[] };
 
-export const FILES = ["wave2_sweden_finland", "wave2_canada", "wave2_uk", "wave2_ie_fr_de", "wave3_us", "wave3_mx_bg_v2", "wave3_au_nz", "wave3_nl_be", "wave4_at_ch", "wave4_it_es", "wave5_by_pl", "wave5_my_tr_cn", "wave6_jp_kr", "wave7_cn", "wave8_hu_cz_ro_ge_cy"];
+export const FILES = ["wave2_sweden_finland", "wave2_canada", "wave2_uk", "wave2_ie_fr_de", "wave3_us", "wave3_mx_bg_v2", "wave3_au_nz", "wave3_nl_be", "wave4_at_ch", "wave4_it_es", "wave5_by_pl", "wave5_my_tr_cn", "wave6_jp_kr", "wave7_cn", "wave8_hu_cz_ro_ge_cy", "wave9_ru_kz_kg_uz", "wave10_ae_sa_qa_mt"];
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- ten research files, no common shape */
 const str = (...v: any[]) => String(v.find((x) => x !== null && x !== undefined && x !== "") ?? "").trim();
@@ -29,8 +29,10 @@ function scopeOf(e: any, f: any): Row["scope"] {
   return /\bnational\b/i.test(s) ? "national" : "university";
 }
 
-export function read(dir: string): Entry[] {
-  return FILES.flatMap((file) => {
+/** `only`: the names of the files to read; the fees of all other files stay as they are */
+export function read(dir: string, only: string[] = []): Entry[] {
+  for (const o of only) if (!FILES.includes(o)) throw new Error(`${o} is not one of the research files`);
+  return FILES.filter((f) => !only.length || only.includes(f)).flatMap((file) => {
     const j: any = JSON.parse(readFileSync(join(dir, `${file}.json`), "utf8"));
     const list: any[] = Array.isArray(j) ? j : j.entries ?? j.samples ?? j.universities ?? j.records;
     return list.map((e): Entry => {

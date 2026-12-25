@@ -140,6 +140,7 @@ const CURRENCY_WORDS: Record<string, string> = {
   ISK: "isk|kr\\.?|krónur|króna", GBP: "gbp|£", USD: "usd|us\\$|\\$|доллар[а-я]* сша", CAD: "cad|ca\\$|c\\$|\\$", AUD: "aud|a\\$|au\\$|\\$", EUR: "eur|euros?|€",
   PLN: "pln|zł|zl", BYN: "byn|бел\\.? ?руб[а-я.]*|белорусских рублей", JPY: "jpy|yen|¥|円", KRW: "krw|won|₩|원",
   MYR: "myr|rm", TRY: "try|tl|₺", CNY: "cny|rmb|yuan|¥|元", HUF: "huf|ft",
+  RUB: "rub|rur|rou?bles?|руб[а-я]*\\.?|₽", KZT: "kzt|tenge|тенге|теңге|₸", UZS: "uzs|сум|so'm", AED: "aed|dhs?\\.?", SAR: "sar|sr|riyals?", QAR: "qar|qr",
 };
 const currencyPattern = (c: string) => CURRENCY_WORDS[c] ?? c.toLowerCase();
 

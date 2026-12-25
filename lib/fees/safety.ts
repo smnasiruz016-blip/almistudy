@@ -18,6 +18,10 @@ export const UNSAFE: { site: string; why: string }[] = [
   { site: "unmuhkupang.ac.id", why: "Universitas Muhammadiyah Kupang (Indonesia): the address leads to a web hosting company" },
   { site: "shu.lu", why: "Sacred Heart University Luxembourg: the address is for sale" },
   { site: "lsb.lu", why: "Luxembourg School of Business: the address is for sale" },
+  { site: "korkyt.kz", why: "Korkyt Ata Kyzylorda University (Kazakhstan): the address opens a webmail sign-in page; the university is at korkyt.edu.kz" },
+  { site: "qla.qa", why: "Qatar Leadership Academy: the address belongs to the Qatar Lawyers Association" },
+  { site: "ami.edu.kg", why: "Asian Medical Institute (Kyrgyzstan): the site does not open and its owner is not confirmed" },
+  { site: "zarmeduniversity.com", why: "Zarmed University (Uzbekistan): a look-alike site of an agent; the university is at zarmeduniver.com" },
   // still the university's site, but it is hacked: "HACKED BY", or hidden links and texts for betting sites
   { site: "ump.edu.pl", why: "Poznań University of Medical Sciences: leads to pums.edu.pl, which shows \"HACKED BY\"" },
   { site: "pums.edu.pl", why: "Poznań University of Medical Sciences: shows \"HACKED BY\"" },
@@ -40,6 +44,12 @@ export const UNSAFE: { site: string; why: string }[] = [
   { site: "unikastpaulus.ac.id", why: "Universitas Katolik Indonesia Santu Paulus Ruteng: betting content was planted on the site" },
   { site: "unjfsc.edu.pe", why: "Universidad Nacional José Faustino Sánchez Carrión (Peru): betting content was planted on the site" },
 ];
+
+/** The official page mixes an agent's commission into the fee (owner's decision, 2026-12-25): the link may be shown, a number never. */
+export const NO_NUMBER: { site: string; why: string }[] = [
+  { site: "bsmi.uz", why: "the fee on the page includes an agent's commission" },
+];
+export const noNumber = (url: string | null | undefined): string | null => NO_NUMBER.find((x) => x.site === site(url))?.why ?? null;
 
 /** why a person closed this site; null = it is not on the list */
 export function listedUnsafe(url: string | null | undefined): string | null {
